@@ -1,0 +1,22 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { plan, action, GRACE } = require('../recorder-timer');
+const now = new Date(2027, 0, 1, 12, 0, 0).getTime();
+assert.deepEqual(plan('', 1, now), { startAt: now, durationMs: 60000 });
+const future = plan('2027-01-01T12:01', '15', now);
+assert.equal(future.startAt, now + 60000);
+assert.equal(future.durationMs, 900000);
+for (const value of ['0', '721', '1.5', '', null, 'abc']) assert.throws(() => plan('', value, now), /durata/);
+for (const value of ['2027-02-31T12:00', '2027-01-01T11:59', '2027-01-03T00:00', '2027-01-01T12:60', 'x'])
+  assert.throws(() => plan(value, '15', now));
+const waiting = { ...future, phase: 'waiting' };
+assert.equal(action(waiting, now), 'wait');
+assert.equal(action(waiting, future.startAt), 'start');
+assert.equal(action(waiting, future.startAt + GRACE), 'start');
+assert.equal(action(waiting, future.startAt + GRACE + 1), 'missed');
+assert.equal(action({ ...waiting, phase: 'starting' }, future.startAt), 'none');
+const running = { phase: 'running', stopAt: future.startAt + future.durationMs };
+assert.equal(action(running, running.stopAt - 1), 'none');
+assert.equal(action(running, running.stopAt), 'stop');
+assert.equal(action(null, now), 'none');
+console.log('PASS: local single-run schedule, strict datetime/duration, grace window, missed-run prevention and stop deadline');

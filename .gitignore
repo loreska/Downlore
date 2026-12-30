@@ -1,0 +1,14 @@
+node_modules/
+dist/
+viewer-dist/
+viewer/bin/
+viewer/obj/
+*.log
+.DS_Store
+Thumbs.db
+# Signing material never belongs here
+*.pfx
+*.p12
+*.pem
+*.key
+.env

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http: https: file:; media-src 'self' downlore: blob: http: https: file:; connect-src 'self' downlore: http: https:; object-src 'none'; base-uri 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downlore</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="recorder.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-down" viewBox="0 0 18 18"><path d="M9 2v9M5 7.5l4 4 4-4M2.5 15.5h13"/></symbol>
+<symbol id="i-find" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5.5"/><path d="M12.2 12.2 16 16M7 6l3 2-3 2z"/></symbol>
+<symbol id="i-clip" viewBox="0 0 18 18"><circle cx="4.5" cy="4.5" r="2.3"/><circle cx="4.5" cy="13.5" r="2.3"/><path d="M6.5 5.8 16 13M6.5 12.2 16 5"/></symbol>
+<symbol id="i-rec" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><circle cx="9" cy="9" r="2.6" fill="currentColor"/></symbol>
+<symbol id="i-box" viewBox="0 0 18 18"><path d="M2 3h14v4H2zM3.5 7v8.5h11V7M7 10.5h4"/></symbol>
+<symbol id="i-set" viewBox="0 0 18 18"><path d="M2 5h8M14 5h2M2 13h2M8 13h8"/><circle cx="12" cy="5" r="2"/><circle cx="6" cy="13" r="2"/></symbol>
+<symbol id="i-folder" viewBox="0 0 18 18"><path d="M2 4.5V14h14V6H8.5L7 4.5z"/></symbol>
+<symbol id="i-check" viewBox="0 0 18 18"><path d="M3.5 9.5 7.5 13.5 14.5 5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 18 18"><rect x="3.5" y="8" width="11" height="7.5" rx="1.5"/><path d="M6 8V5.5a3 3 0 0 1 6 0V8"/></symbol>
+</svg>
+
+<aside class="sidebar">
+<div class="brand"><svg class="brandmark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11"/><path class="brand-d" d="M11.5 9.5h12.3a14.5 14.5 0 0 1 0 29H11.5z"/><path class="brand-play" d="M17.4 18.6H30.2L23.8 29.4Z"/></svg><strong>Downlore</strong></div>
+<nav aria-label="Sezioni">
+<button data-page="download" class="selected"><svg class="icon"><use href="#i-down"/></svg><span>Downloader</span><span id="queueCount" class="count">0</span></button>
+<button data-page="finder"><svg class="icon"><use href="#i-find"/></svg><span>Media Finder</span></button>
+<button data-page="clip"><svg class="icon"><use href="#i-clip"/></svg><span>Clip Editor</span></button>
+<button data-page="recorder"><svg class="icon"><use href="#i-rec"/></svg><span>Live Recorder</span><small id="recIndicator" class="rec-indicator" hidden>REC</small></button>
+<div class="navgap"></div>
+<button data-page="archive"><svg class="icon"><use href="#i-box"/></svg><span>Archivio</span><span id="archiveCount" class="count">0</span></button>
+<button data-page="settings"><svg class="icon"><use href="#i-set"/></svg><span>Impostazioni</span></button>
+</nav>
+<div class="sidebarfoot"><span class="engineDot wait" id="engineDot"></span><span id="engine">Ripristino coda…</span><small>by Lorelive, <span>0.9.0 beta 9</span></small></div>
+</aside>
+
+<main>
+<!-- DOWNLOADER -->
+<div id="downloadPage" class="page">
+<header class="pagetop">
+<div class="between"><h1>Downloader</h1><small class="muted" id="startupHint" role="status">Ripristino coda…</small></div>
+<div id="drop" class="composer">
+<label for="urls" class="sr">Link da scaricare</label>
+<textarea id="urls" rows="1" placeholder="Incolla i link o trascina qui i file da convertire"></textarea>
+<div class="composer-actions"><button id="imp" class="quiet" title="Importa un elenco TXT o CSV">Importa elenco</button><button id="local" class="quiet">File locali</button><button id="inspect" class="quiet" title="Legge i titoli ed espande le playlist prima di aggiungerle">Analizza playlist</button><button class="primary" id="add">Aggiungi alla coda</button></div>
+</div>
+<div class="optionbar">
+<div class="withhelp"><label>Formato <select id="preset"><option value="smart">MP4 intelligente</option><option value="remux">MP4 senza ricodifica</option><option value="original">Originale</option><option value="mp4">MP4 H.264</option><option value="prores">ProRes 422</option><option value="proxy">ProRes Proxy</option><option value="dnx">DNxHR HQ</option><option value="wav">WAV 48 kHz</option><option value="mp3">MP3</option></select></label><button type="button" class="help" data-help="format" data-for="preset" aria-label="Spiegazione: formato">?</button></div>
+<div class="withhelp"><label>Qualità <select id="quality"><option value="best">Massima</option><option>2160</option><option>1080</option><option>720</option><option>480</option></select></label><button type="button" class="help" data-help="quality" aria-label="Spiegazione: qualità">?</button></div>
+<label class="check"><input type="checkbox" id="subs"> Sottotitoli IT/EN</label>
+<details class="advanced"><summary>Intervallo</summary><div class="inline options"><label>Da <input id="from" placeholder="00:00:00" size="9"></label><label><span data-en="To">A</span> <input id="to" placeholder="00:00:00" size="9"></label><button type="button" class="help" data-help="interval" aria-label="Spiegazione: intervallo">?</button></div></details>
+<div class="folderline"><span class="folderpath">Salva in <span id="dir">Non selezionata</span></span><button id="folder" class="quiet">Cambia</button><button id="openDestination" class="quiet" title="Apri cartella in Esplora file">Apri</button></div>
+</div>
+</header>
+<div class="workspace">
+<section class="queuepanel" aria-label="Coda di elaborazione">
+<div class="queuehead">
+<div class="filters" role="group" aria-label="Filtra la coda">
+<button class="quiet on" data-filter="all" aria-pressed="true">Tutti <span id="queueLabel">0</span></button>
+<button class="quiet" data-filter="active" aria-pressed="false">In corso <span>0</span></button>
+<button class="quiet" data-filter="paused" aria-pressed="false">In pausa <span>0</span></button>
+<button class="quiet" data-filter="waiting" aria-pressed="false">In attesa <span>0</span></button>
+<button class="quiet" data-filter="retry" aria-pressed="false">Da riprovare <span>0</span></button>
+</div>
+<div class="inline"><button id="undo" class="quiet">Annulla rimozione</button><button id="clear" class="quiet">Archivia tutto</button></div>
+</div>
+<div id="warmup" class="warmup" hidden><svg class="brandmark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11"/><path class="brand-d" d="M11.5 9.5h12.3a14.5 14.5 0 0 1 0 29H11.5z"/><path class="brand-play" d="M17.4 18.6H30.2L23.8 29.4Z"/></svg><strong id="warmupStep"></strong><span id="warmupLine" class="muted" aria-hidden="true"></span><small class="muted">Succede solo la prima volta. Intanto puoi già aggiungere link alla coda.</small></div>
+<div id="jobs"></div>
+<p id="filterEmpty" class="empty" hidden>Nessun elemento in questo stato.</p>
+</section>
+<aside id="jobInspector" class="inspector" aria-label="Impostazioni elemento" hidden>
+<div><h2 id="jobOptionsTitle"></h2><p id="jobOptionsState"></p></div>
+<div id="fullNotice" class="fullnotice" role="status" hidden><p id="fullNoticeText"></p><button id="fullApprove" class="primary">Scarica tutto ed estrai</button></div>
+<div class="fieldhelp"><label>Formato<select id="jobPreset"><option value="">Come la coda</option><option value="smart">MP4 intelligente</option><option value="remux">MP4 senza ricodifica</option><option value="original">Originale</option><option value="mp4">MP4 H.264</option><option value="prores">ProRes 422</option><option value="proxy">ProRes Proxy</option><option value="dnx">DNxHR HQ</option><option value="wav">WAV 48 kHz</option><option value="mp3">MP3</option></select></label><button type="button" class="help" data-help="format" data-for="jobPreset" aria-label="Spiegazione: formato">?</button></div>
+<div class="formgrid"><label>Qualità<select id="jobQuality"><option value="">Come la coda</option><option value="best">Massima</option><option>2160</option><option>1080</option><option>720</option><option>480</option></select></label><label>Priorità<select id="jobPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="low">Bassa</option></select></label></div>
+<label>Sottotitoli IT/EN<select id="jobSubs"><option value="">Come la coda</option><option value="yes">Scarica</option><option value="no">Non scaricare</option></select></label>
+<div class="job-option-folder"><small>Destinazione</small><span id="jobFolderText">Come la coda</span><div class="inline"><button id="jobFolder">Scegli cartella</button><button id="jobFolderReset" class="quiet" title="Usa la destinazione della coda">Usa quella della coda</button></div></div>
+<small id="jobOptionsHint" class="muted" role="status"></small>
+<button id="jobOptionsReset" class="quiet flush">Ripristina impostazioni della coda</button>
+</aside>
+</div>
+<footer class="runfooter">
+<div id="overview" class="overview"><div class="between"><span id="batchSummary"></span><strong id="totalLabel">Nessun batch</strong></div><div id="totalSegments" class="segments" aria-hidden="true"></div><progress id="total" class="sr" max="100" value="0" aria-label="Avanzamento totale"></progress><span id="status" role="status"></span></div>
+<button id="stop" class="big" disabled>Interrompi</button><button class="primary big" id="start">Avvia coda</button>
+<div id="resultBanner" hidden class="resultbanner"><span id="resultSummary"></span><div class="inline"><button id="openBatchFolder">Apri cartella</button><button data-page="reports">Vedi rapporto</button></div></div>
+</footer>
+</div>
+
+<!-- MEDIA FINDER -->
+<div id="finderPage" class="page" hidden>
+<h1 class="sr">Media Finder</h1>
+<div class="finder-address">
+<button id="finderBack" class="quiet square" title="Indietro" aria-label="Indietro" disabled>←</button><button id="finderForward" class="quiet square" title="Avanti" aria-label="Avanti" disabled>→</button><button id="finderReload" class="quiet square" title="Ricarica" aria-label="Ricarica" disabled>↻</button>
+<input id="finderUrl" type="url" aria-label="Indirizzo web" placeholder="Indirizzo della pagina con il video" autocomplete="off"><button id="finderGo" class="primary">Vai</button>
+<button id="finderExternal" class="quiet" title="Apri la pagina nel browser predefinito">Apri nel browser</button><button id="finderRecorder" disabled>Registra questa pagina</button>
+</div>
+<div id="finderProtected" class="protected" role="status" hidden><svg class="icon"><use href="#i-lock"/></svg><p><strong id="finderProtectedTitle"></strong> <span id="finderProtectedText"></span></p></div>
+<div class="finder-workspace">
+<div class="finder-browser"><div id="finderViewport"><div class="finder-placeholder"><h2 id="finderPlaceholderTitle">Apri una pagina web</h2><p id="finderPlaceholderText">Il browser è separato dal resto dell’applicazione.</p></div></div></div>
+<div class="finder-results">
+<section class="finder-page-actions" aria-label="Pagina attuale">
+<div><h2 id="finderTitle">Browser</h2><small id="finderPageHost"></small><small class="finder-page-meta" id="finderMetadata"></small></div>
+<label>Qualità<select id="finderQuality"><option value="">Come la coda</option><option value="best">Massima</option><option>2160</option><option>1080</option><option>720</option><option>480</option></select></label>
+<button id="finderPageQueue" class="primary big" disabled>Aggiungi alla coda</button><button id="finderPageClip" class="big" disabled>Scegli solo una parte</button>
+</section>
+<div class="between finder-top"><h2>Media rilevati <span class="count" id="finderCount">0</span></h2><div class="inline"><button id="finderAnalyze" class="quiet">Analizza</button><button class="quiet" id="finderClear">Svuota</button></div></div>
+<div class="finder-filters"><label class="check"><input id="finderAuto" type="checkbox" checked> Foto e dati automatici</label><label class="check"><input id="finderVariants" type="checkbox"> Varianti</label><label class="check"><input id="finderAds" type="checkbox"> Pubblicità<span id="finderAdsCount"></span></label><button type="button" class="help" data-help="variants" aria-label="Spiegazione: cosa mostrare">?</button></div>
+<div id="finderList" class="finder-list"></div>
+<div class="finder-note"><div id="finderMessage" role="status" class="finder-message"></div><small class="finder-auto-status" id="finderAutoStatus"></small><div class="between"><small><span id="finderStateText">Browser pronto</span>, <span id="finderEngine">Browser integrato</span></small><button id="finderClearSession" class="quiet" title="Cancella cookie e dati dei siti del browser integrato">Cancella dati browser</button></div></div>
+</div>
+</div>
+</div>
+
+<!-- CLIP EDITOR -->
+<div id="clipPage" class="page" hidden>
+<header class="cliphead">
+<h1>Clip Editor</h1>
+<div class="composer"><label for="clipUrl" class="sr">Video online</label><input id="clipUrl" type="url" placeholder="Incolla l’indirizzo del video"><button id="openOnline" class="primary">Apri anteprima</button></div><button id="openClip">Apri video locale</button>
+</header>
+<div class="clipwork">
+<section class="clipstage" id="clipStage" tabindex="-1" aria-label="Anteprima">
+<video id="clipPlayer" controls preload="metadata"></video>
+<div id="clipProgressPanel" class="clip-preview-progress" hidden><div class="between"><span id="clipProgressStage" role="status">Preparazione anteprima…</span><strong id="clipProgressPct"></strong></div><progress id="clipProgressBar" max="100" aria-label="Progresso anteprima"></progress><small id="clipProgressLine" class="muted" aria-hidden="true"></small><div class="between"><small id="clipProgressEta"></small><button id="clipProgressCancel" title="Annulla la preparazione (Esc)">Annulla</button></div></div>
+<div class="clipinfo"><p id="clipStatus">Nessun video selezionato</p><div id="clipQualityInfo" class="quality-info" hidden></div><button id="proxyOnline" hidden>Crea anteprima temporanea (uscita max 480p)</button></div>
+</section>
+<aside class="clipside" aria-label="Intervalli ed esportazione">
+<div class="clipscroll">
+<div class="marks">
+<label>IN<b id="inTime" hidden></b><input id="inEdit" class="tc-edit" placeholder="00:00:00.000"></label>
+<label>OUT<b id="outTime" hidden></b><input id="outEdit" class="tc-edit" placeholder="00:00:00.000"></label>
+</div>
+<div class="between"><span class="muted">Durata <strong id="clipLength" class="tc"></strong></span><label class="check"><input type="checkbox" id="loopClip"> Loop</label></div>
+<div class="between segment-head"><h2>Intervalli</h2><span id="segmentTotal" class="tc muted"></span><button id="segmentUpdate" title="Applica IN e OUT attuali all’intervallo selezionato" hidden>Aggiorna</button></div>
+<p id="segmentEmpty" class="muted">Per ricavare più estratti, segna IN e OUT per ogni parte che ti serve. Appena inizi la successiva, la precedente entra nell’elenco; con A la aggiungi subito. Ctrl+Z annulla l’ultima modifica. Con il tasto destro sulla timeline elimini IN o OUT.</p>
+<div id="segmentList"></div>
+</div>
+<div class="clipexport">
+<label>Nome<input id="clipName"></label>
+<div class="exportas"><div class="cutmode" id="exportMode" role="group" aria-label="Esporta come"><button id="exportSeparate" aria-pressed="true" disabled>File separati</button><button id="exportJoined" aria-pressed="false" disabled>File unico</button></div><small id="exportOrder" class="muted"></small></div>
+<div class="cutmode" role="group" aria-label="Taglio"><button id="cutPrecise" aria-pressed="true">Taglio preciso</button><button id="cutFast" aria-pressed="false">Taglio rapido</button></div>
+<div class="formgrid"><div class="fieldhelp"><label>Formato<select id="clipPreset"><option value="smart">MP4</option><option value="remux" hidden>MP4, copia diretta</option><option value="prores">ProRes 422</option><option value="dnx">DNxHR HQ</option><option value="wav">WAV</option></select></label><button type="button" class="help" data-help="clipFormat" data-for="clipPreset" aria-label="Spiegazione: formato">?</button></div>
+<label id="clipQualityLabel">Qualità<select id="clipQuality"><option value="best">Massima</option><option>2160</option><option>1080</option><option>720</option><option>480</option></select></label></div>
+<small id="clipCutHint" class="muted" role="status"></small>
+<label class="check" id="keepFullRow" hidden><input type="checkbox" id="keepFull"> Tieni in coda anche il video completo</label>
+<label class="check" id="replaceQueuedRow" hidden><input type="checkbox" id="replaceQueued" checked> Sostituisci quelli già in coda</label>
+<button class="primary big" id="queueClip">Aggiungi estratto alla coda</button>
+</div>
+</aside>
+</div>
+<section class="timelinepanel" aria-label="Timeline">
+<div class="editor-toolbar">
+<b id="clipTime" class="sr">00:00:00.000</b><input id="playheadEdit" aria-label="Vai al timecode" class="tc-edit tc-playhead" placeholder="Vai a timecode">
+<div class="transport"><button id="prevFrame" class="glyph quiet" data-glyph="frame-back" title="Fotogramma precedente (←)" aria-label="Fotogramma precedente (←)"></button><button id="reversePlay" class="glyph" data-glyph="rewind" title="Riproduci indietro (J)" aria-label="Riproduci indietro (J)"><kbd>J</kbd></button><button id="pausePlay" class="glyph" data-glyph="pause" title="Pausa (K)" aria-label="Pausa (K)"><kbd>K</kbd></button><button id="forwardPlay" class="glyph" data-glyph="play" title="Riproduci avanti (L)" aria-label="Riproduci avanti (L)"><kbd>L</kbd></button><button id="nextFrame" class="glyph quiet" data-glyph="frame-next" title="Fotogramma successivo (→)" aria-label="Fotogramma successivo (→)"></button><small id="playbackSpeed">Pausa</small></div>
+<div class="transport"><button id="goIn" class="glyph quiet" data-glyph="go-in" title="Vai a IN" aria-label="Vai a IN"></button><button id="timelineIn" title="Imposta IN (I)">IN <kbd>I</kbd></button><button id="timelineOut" title="Imposta OUT (O)">OUT <kbd>O</kbd></button><button id="goOut" class="glyph quiet" data-glyph="go-out" title="Vai a OUT" aria-label="Vai a OUT"></button><button id="segmentAdd" class="primary" title="Aggiungi intervallo (A)">Aggiungi intervallo <kbd>A</kbd></button></div>
+<div class="transport zoom"><button id="zoomOut" class="quiet square" title="Riduci zoom" aria-label="Riduci zoom">−</button><span id="zoomValue">1×</span><button id="zoomIn" class="quiet square" title="Aumenta zoom" aria-label="Aumenta zoom">+</button><button id="zoomFit" class="quiet" title="Mostra intera durata">Adatta</button></div>
+</div>
+<div class="timelinebox" id="timelineBox"><div id="timelineTicks" class="timeline-ticks"></div><div class="timeline"><canvas id="timelineCanvas" aria-hidden="true"></canvas><small id="timelineNote" class="timeline-note" hidden></small><div id="selection"></div><input id="clipSeek" type="range" min="0" max="1" value="0" step="0.04" aria-label="Posizione video"><div id="handleIn" class="handle" title="Trascina IN" aria-hidden="true" hidden></div><div id="handleOut" class="handle" title="Trascina OUT" aria-hidden="true" hidden></div></div><div id="segmentLane" class="segment-lane" hidden></div></div><div id="markMenu" class="markmenu" role="menu" aria-label="Punti IN e OUT" hidden></div>
+<div class="timeline-pan"><small id="timelineWindow">00:00:00.000</small><input type="range" id="timelinePan" min="0" max="0" step="0.01" value="0" aria-label="Scorri timeline"></div>
+</section>
+</div>
+
+<!-- LIVE RECORDER -->
+<div id="recorderPage" class="page" hidden>
+<header class="rechead"><h1>Live Recorder</h1><span class="rec-badge" id="recBadge">PRONTO</span></header>
+<div class="rec-grid">
+ <div class="rec-browser-panel" id="recBrowserPanel" hidden><div class="rec-browser-toolbar"><button id="recBrowserBack" class="quiet">← Media Finder</button><span id="recBrowserTitle">Browser integrato</span><span class="rec-toolbar-spacer"></span><div class="rec-tool-group" aria-label="Navigazione e anteprima"><button id="recScrollLeft" title="Scorri orizzontalmente a sinistra" aria-label="Scorri a sinistra">←</button><button id="recScrollRight" title="Scorri orizzontalmente a destra" aria-label="Scorri a destra">→</button></div><div class="rec-tool-group" aria-label="Ritaglio"><button id="recQuickCrop" title="Riconosce il video nella pagina e registra solo quello">Trova il video</button><div class="rec-browser-edit-group"><button id="recQuickEdit" title="Disegna o correggi l’area direttamente sulla pagina">Regola a mano</button><button id="recQuickApply" class="primary" title="Conferma l’area (Invio)" disabled hidden>Usa quest’area</button><button id="recQuickCancel" title="Lascia l’area com’era (Esc)" disabled hidden>Annulla</button></div><button id="recQuickReset" title="Registra tutta la pagina, senza ritaglio" disabled>Tutta la pagina</button></div><div class="rec-tool-group rec-transport-group" aria-label="Registrazione"><button id="recQuickStart" class="rec-start">Registra</button><button id="recQuickBuffer">Buffer</button><button id="recQuickStop" class="rec-stop">Ferma</button><button id="recQuickIn">IN</button><button id="recQuickOut">OUT</button><strong id="recQuickClock">00:00:00.000</strong></div></div>
+ <div id="recProtected" class="protected" role="status" hidden><svg class="icon"><use href="#i-lock"/></svg><p><strong id="recProtectedTitle"></strong> <span id="recProtectedText"></span></p></div>
+ <div id="recBrowserViewport"><div class="finder-placeholder">Apri una pagina video nel Media Finder</div><div id="recBrowserEditStage" hidden tabindex="0" aria-label="Ritaglio manuale nella grande anteprima del browser"><canvas id="recBrowserEditImage" aria-hidden="true"></canvas><div id="recBrowserEditFrame" aria-hidden="true"><span data-handle="nw"></span><span data-handle="n"></span><span data-handle="ne"></span><span data-handle="e"></span><span data-handle="se"></span><span data-handle="s"></span><span data-handle="sw"></span><span data-handle="w"></span></div><div id="recBrowserEditHelp">Anteprima ferma. Trascina i bordi o le maniglie. Shift + trascina: nuova area.</div></div></div><div class="rec-browser-footer"><strong id="recQuickResolution">—</strong><span id="recQuickPairs" class="rec-pairs" hidden></span><span id="recQuickMessage" role="status">Preparazione della sorgente…</span></div></div>
+ <div id="recFileBar" class="rec-filebar" role="group" aria-label="File della registrazione">
+  <div id="recDest" class="rec-dest"><svg class="icon"><use href="#i-folder"/></svg><span class="muted rec-wide">Salva in</span><strong id="recFolder">Video</strong><button id="recChooseFolder" class="quiet">Cambia</button><label for="recFormat" class="sr">Formato della registrazione</label><select id="recFormat" title="Se l’MP4 dà problemi su questo PC, scegli WebM"><option value="mp4" selected>MP4 (H.264)</option><option value="webm">WebM (VP8)</option></select><button type="button" class="help" data-help="recFormat" data-for="recFormat" aria-label="Spiegazione: formato della registrazione">?</button></div>
+  <div id="recLive" class="rec-live" hidden><span class="rec-dot"></span><strong id="recLiveClock">00:00:00</strong><span id="recLiveName"></span><span id="recSize" class="muted">0 B</span></div>
+  <span class="grow"></span>
+  <small id="recSpace" class="muted"></small>
+  <div id="recDone" class="rec-done" hidden><svg class="icon"><use href="#i-check"/></svg><strong id="recResult"></strong><small id="recResultInfo" class="muted rec-wide"></small><button id="recOpenFolder" class="quiet">Mostra nella cartella</button><button id="recOpen" class="primary">Apri nel Clip Editor</button></div>
+ </div>
+ <div id="recDockResize" class="rec-dock-resize" role="separator" aria-label="Altezza pannello Recorder" aria-orientation="horizontal" aria-valuemin="72" aria-valuemax="600" aria-valuenow="180" tabindex="0" title="Trascina per regolare l’altezza del pannello · doppio clic per ripristinare" hidden><span></span></div>
+ <div class="rec-stack" id="recDock" data-tab="area"><div id="recTabs" class="rec-tabs" role="tablist" aria-label="Opzioni della registrazione"><button role="tab" id="recTab-area" data-tab="area" aria-selected="true">Area</button><button role="tab" id="recTab-audio" data-tab="audio" aria-selected="false" tabindex="-1">Audio</button><button role="tab" id="recTab-buffer" data-tab="buffer" aria-selected="false" tabindex="-1">Buffer</button><button role="tab" id="recTab-timer" data-tab="timer" aria-selected="false" tabindex="-1">Programma</button><button role="tab" id="recTab-more" data-tab="more" aria-selected="false" tabindex="-1">Avanzate</button><button id="recOther" class="quiet" title="Chiude l’anteprima e passa a uno schermo o a un’altra finestra">Registra schermo o finestra</button></div><div class="rec-monitor">
+  <div class="between rec-signalline"><strong>Anteprima segnale</strong><span id="recSignal" class="muted">In attesa di fotogrammi</span></div>
+  <div class="rec-screen" id="recScreen"><video id="recVideo" autoplay muted playsinline></video><div id="recCropOutline" hidden><span>Area registrata</span></div><video id="recReview" muted playsinline hidden></video></div>
+  <p id="recSignalHint" data-panel="area" class="rec-signalhint" hidden>Nessuna protezione rilevata da Downlore. Controlla che il video sia in riproduzione, che la finestra sia visibile e che la sorgente scelta sia quella giusta. In una finestra esterna può esserci una protezione che Downlore non riconosce.</p>
+  <div class="rec-cropbar" data-panel="area"><button id="recCropAuto" disabled>Trova il video</button><button id="recCropGuide" title="Visualizza il contorno direttamente nel browser" aria-pressed="true" hidden>Nascondi contorno</button><button id="recCropManual" class="quiet" title="Disegna l’area sull’anteprima del segnale" disabled>Regola a mano</button><button id="recCropReset" class="quiet" disabled>Intera finestra</button><select id="recCropRatio" aria-label="Proporzioni ritaglio"><option value="auto" selected>Proporzioni libere</option><option value="1.7777777777777777">16:9</option><option value="0.5625">9:16</option><option value="1.3333333333333333">4:3</option><option value="1">1:1</option></select><small id="recCropInfo">Intera finestra</small></div><div class="rec-crop-options" data-panel="area" id="recCropOptions" hidden><label for="recCropCandidates">Aree candidate</label><select id="recCropCandidates" aria-label="Aree candidate"></select><small id="recCropConfidence" class="muted"></small></div>
+  <details class="rec-crop-details" data-panel="area" id="recCropDetails"><summary>Coordinate del ritaglio</summary><div class="rec-crop-fields"><label>X <input id="recCropX" type="number" min="0" step="1" value="0"></label><label>Y <input id="recCropY" type="number" min="0" step="1" value="0"></label><label>Larghezza <input id="recCropW" type="number" min="2" step="2" value="0"></label><label>Altezza <input id="recCropH" type="number" min="2" step="2" value="0"></label><button id="recCropApply" disabled>Applica</button></div><small class="muted">Pixel della sorgente. Larghezza e altezza vengono rese pari per la codifica.</small></details>
+  <div id="recBufferPanel" data-panel="buffer" class="rec-buffer-panel" hidden>
+   <div class="between"><strong>Timeline del buffer</strong><small id="recBufferRange">In attesa dei segmenti…</small></div>
+   <div class="rec-buffer-track"><div id="recBufferSelection" hidden></div><input id="recBufferSeek" type="range" min="0" max="1" step="0.04" value="0" aria-label="Posizione nel buffer"></div>
+   <div class="between"><small id="recBufferFirst">00:00:00</small><strong id="recBufferPosition">00:00:00</strong><small id="recBufferLast">00:00:00</small></div>
+   <div class="rec-controls"><button id="recBufferPlay" disabled>Riproduci</button><button id="recBack10" disabled>−10 s</button><button id="recForward10" disabled>+10 s</button><button id="recGoLive" disabled>● LIVE</button><button id="recExportRange" class="primary" disabled>Salva estratto</button></div>
+   <small class="muted" id="recBufferHint">Sposta il cursore, imposta IN e OUT, poi salva l'intervallo. Anteprima del buffer silenziosa durante la cattura.</small><label class="check"><input id="recReviewAudio" type="checkbox" disabled> Ascolta il buffer (solo dopo Ferma)</label>
+  </div>
+  <div class="rec-transport"><button id="recStart" class="rec-start">Registra</button><button id="recStop" class="rec-stop" disabled>Ferma</button><strong id="recClock">00:00:00.000</strong><span class="grow"></span><button id="recMarkIn" title="Imposta IN (I)" disabled>IN <kbd>I</kbd></button><button id="recMarkOut" title="Imposta OUT (O)" disabled>OUT <kbd>O</kbd></button></div>
+  <div class="rec-marks muted" data-panel="buffer"><small>IN <strong id="recInValue">—</strong></small><small>OUT <strong id="recOutValue">—</strong></small><small>Durata <strong id="recMarkLength">—</strong></small><small id="recMarkerHelp">Mentre registri, I e O segnano il tempo corrente.</small></div><div class="rec-after"><div id="recPairs" class="rec-pairs" hidden></div></div>
+ </div>
+ <div class="rec-side">
+  <div class="rec-setup rec-source"><h2>Sorgente</h2><label for="recSource" class="sr">Sorgente da acquisire</label><select id="recSource" aria-label="Sorgente da acquisire"></select><small id="recSourceHint" class="muted"></small><button id="recFinder" class="quiet" hidden>Apri Media Finder</button><div class="inline"><button id="recPreview" class="primary">Apri anteprima</button><button id="recRefresh" title="Aggiorna l’elenco delle sorgenti" data-en="Refresh">Aggiorna</button></div><div id="recMessage" role="status" class="rec-message">Seleziona una sorgente per iniziare.</div></div>
+  <div class="rec-setup" data-panel="audio"><h2>Audio</h2><label class="check"><input type="checkbox" id="recAudio" checked> Audio di sistema</label><meter id="recMeter" min="0" max="60" low="8" high="54" optimum="42" value="0" aria-label="Picco audio"></meter><div class="between"><small id="recAudioState">Audio non attivo</small><small id="recPeak">—</small></div><small class="muted">Può includere altre applicazioni. L'anteprima resta silenziosa.</small></div>
+  <div class="rec-setup" data-panel="buffer"><h2>Buffer retroattivo</h2><small class="muted">Tiene gli ultimi minuti, così puoi salvare qualcosa che è già successo.</small><div class="inline"><select id="recBufferMinutes" aria-label="Durata del buffer"><option value="5">5 minuti</option><option value="15" selected>15 minuti</option><option value="30">30 minuti</option><option value="60">60 minuti</option></select><button id="recStartBuffer" disabled>Avvia buffer</button><button type="button" class="help" data-help="buffer" aria-label="Spiegazione: buffer retroattivo">?</button></div><button id="recClearBuffer" class="quiet flush" disabled>Svuota buffer</button><small id="recBufferState" class="muted">Non attivo · alternativo alla registrazione</small></div>
+  <div class="rec-setup" data-panel="timer"><details class="rec-timer" id="recTimer"><summary>Programma una registrazione</summary><div class="rec-timer-fields"><label for="recTimerStart">Avvio (vuoto = subito)</label><input id="recTimerStart" type="datetime-local" step="60"><label for="recTimerMinutes">Durata (minuti)</label><input id="recTimerMinutes" type="number" min="1" max="720" step="1" value="15"><button id="recTimerArm" disabled>Programma REC</button><small id="recTimerState" class="muted" role="status">Apri l’anteprima. Lascia Downlore aperto e il PC attivo.</small></div></details></div>
+  <div class="rec-setup" data-panel="more"><details class="rec-engine" id="recEngine"><summary>Motore e diagnostica</summary><div class="rec-timer-fields"><span class="withhelp"><label for="recBackend">Motore di cattura</label><button type="button" class="help" data-help="backend" data-for="recBackend" aria-label="Spiegazione: motore di cattura">?</button></span><select id="recBackend"><option value="native" selected>Windows Graphics Capture</option><option value="compat">Compatibilità (Chromium)</option></select><label class="check"><input type="checkbox" id="recCursor" checked> Nascondi il puntatore del mouse</label><small id="recCursorState" class="muted" role="status">Da verificare all’apertura dell’anteprima.</small>
+   <div class="rec-statgrid"><div><small>Risoluzione</small><strong id="recResolution">—</strong></div><div><small>Fps anteprima</small><strong id="recFps">—</strong></div><div><small>Fotogrammi persi</small><strong id="recDropped">—</strong></div><div><small>CPU Downlore</small><strong id="recCPU">—</strong></div></div>
+   <button id="recUpdateFfmpeg">Aggiorna FFmpeg</button><small id="recDiagnosticStatus" class="muted">Registro locale degli errori</small><button id="recDiagnostics">Apri diagnostica</button></div></details></div>
+ </div>
+</div>
+</div>
+</div>
+
+<!-- ARCHIVIO E RAPPORTO -->
+<div id="archivePage" class="page scroll" hidden>
+<header class="pagehead"><h1>Archivio</h1><div class="tabs"><button data-page="archive" class="on" aria-current="page">Elementi</button><button data-page="reports">Ultimo rapporto</button></div><button id="history" class="quiet">Cronologia link</button></header>
+<div class="archivefilters"><label class="grow"><span class="sr">Cerca</span><input type="search" id="archiveSearch" placeholder="Cerca per titolo, link o file"></label><label><span class="sr">Stato</span><select id="archiveFilter"><option value="">Tutti gli stati</option><option>Completato</option><option>Errore</option><option>Interrotto</option><option>Annullato</option><option>In pausa</option><option>In attesa</option></select></label></div>
+<div id="archiveList"></div><div class="between pager"><button id="archivePrev">Precedente</button><small id="archivePageLabel"></small><button id="archiveNext">Successiva</button></div>
+</div>
+<div id="reportsPage" class="page scroll" hidden>
+<header class="pagehead"><h1>Archivio</h1><div class="tabs"><button data-page="archive">Elementi</button><button data-page="reports" class="on" aria-current="page">Ultimo rapporto</button></div><div class="inline"><button id="openReportFolder" class="quiet" disabled>Apri cartella</button><button id="copyReport" disabled>Copia rapporto</button></div></header>
+<div id="noReport" class="empty">Nessun rapporto. Compare qui al termine della prima elaborazione.</div><div id="report" hidden><h2 id="reportSummary"></h2><pre id="reportBody"></pre></div>
+</div>
+
+<!-- IMPOSTAZIONI -->
+<div id="settingsPage" class="page scroll" hidden>
+<header class="pagehead"><h1>Impostazioni</h1></header>
+<div class="settings">
+<section><h2>Elaborazione</h2><div>
+<label class="setrow">Download simultanei<select id="parallel"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label class="setrow">Tentativi automatici<select id="retries"><option value="0">Nessuno</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label><small class="muted">Solo per errori temporanei con la rete raggiungibile. Non riprova errori di accesso o formati non disponibili.</small>
+<label class="setrow">Attesa senza connessione<select id="networkWait"><option value="0">Disattivata</option><option value="5">5 minuti</option><option value="30" selected>30 minuti</option><option value="60">1 ora</option><option value="unlimited">Illimitata</option></select></label><small class="muted">Riprende al ritorno della rete senza consumare tentativi. La verifica HTTPS non invia i link dei video.</small>
+<label class="check"><input id="remove" type="checkbox"> Elimina gli originali scaricati dopo la conversione</label><small class="muted">I file locali importati non vengono eliminati.</small></div></section>
+<section><h2>Motore di download</h2><div><label class="check"><input type="checkbox" id="auto" checked> Aggiorna automaticamente, una volta al giorno</label><div class="setrow"><span class="withhelp"><label for="channel">Canale</label><button type="button" class="help" data-help="channel" data-for="channel" aria-label="Spiegazione: canale">?</button></span><select id="channel"><option value="nightly">Nightly</option><option value="stable">Stable</option></select></div><div class="inline"><button id="update">Verifica aggiornamenti</button><button id="rollback" class="quiet">Ripristina motore precedente</button></div></div></section>
+<section><h2>Browser integrato</h2><div><label class="setrow">Accelerazione grafica WebView2<select id="browserRenderingMode" disabled><option value="auto">Automatica, consigliata</option><option value="software">Rendering software, diagnostica</option></select></label><small class="muted" id="browserRenderingHint">Per cambiare modalità, il browser viene riavviato conservando il profilo. Il rendering software è sperimentale, destinato a test su contenuti non protetti e può aumentare il carico della CPU.</small><div class="inline"><button id="browserRenderingApply" disabled>Applica e riavvia browser</button></div><small class="muted" id="browserRenderingStatus" role="status">Verifica disponibilità…</small></div></section>
+<section><h2>Anteprime</h2><div><small class="muted" id="previewCacheInfo" role="status">Nessuna anteprima in memoria.</small><small class="muted">Restano fino alla chiusura del programma, così un video già aperto riparte subito. Le più vecchie si eliminano da sole. I tuoi file non vengono toccati.</small><div class="inline"><button id="previewCacheClear" disabled>Libera spazio</button></div></div></section>
+<section><h2>Diagnostica</h2><div><small class="muted" id="diagInfo">Registro locale: nessun fotogramma, indirizzo web o credenziale viene registrato.</small><div class="inline"><button id="diagOpen">Apri cartella diagnostica</button></div></div></section>
+<section><h2>Lingua</h2><div><label class="setrow">Lingua dell’interfaccia<select id="language"><option value="auto">Automatica: segue Windows</option><option value="it">Italiano</option><option value="en">English</option></select></label><small class="muted" id="languageNote" role="status" hidden>La nuova lingua si applica al prossimo avvio di Downlore.</small></div></section>
+<section><h2>Informazioni</h2><div><div class="inline"><button id="reviewDisclaimer">Disclaimer e utilizzo responsabile</button></div></div></section>
+</div></div>
+
+<dialog id="historyDialog"><div class="between"><h2>Cronologia link</h2><button id="closeHistory" class="quiet">Chiudi</button></div><textarea id="historyText" readonly></textarea><button id="restoreLinks" class="primary">Ripristina nel campo</button></dialog>
+</main>
+<script src="lang-en.js"></script><script src="i18n.js"></script><script src="sources.js"></script><script src="download-policy.js"></script><script src="public-report.js"></script><script src="protection-notice.js"></script><div id="helpCard" class="helpcard" popover role="note"></div>
+<script src="help.js"></script><script src="waiting-lines.js"></script>
+<script src="renderer.js"></script><script src="clip-cut.js"></script><script src="clip-model.js"></script><script src="clip-segments.js"></script><script src="clip-timeline.js"></script><script src="clip.js"></script><script src="finder-ui.js"></script><script src="crop-core.js"></script><script src="capture-cursor.js"></script><script src="capture-geometry.js"></script><script src="browser-crop-editor.js"></script><script src="recorder-timer.js"></script><script src="recorder-ui.js"></script><script src="browser-rendering-ui.js"></script>
+</body></html>

@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.9.0
+
+First public version.
+
+- New interface: a queue with an item panel, a multi-range Clip Editor with
+  thumbnails and waveform, a Recorder with the file bar always in view.
+- Italian and English.
+- Clips: exact or fast cut, several ranges as separate files or joined in one.
+- Recorder: MP4 output at a constant rate, video area found automatically, rolling
+  buffer, scheduled recording.
+- Pages with DRM are recognised and clearly marked: playback only.
+- Engines are updated in the background, on a copy, with a way back.

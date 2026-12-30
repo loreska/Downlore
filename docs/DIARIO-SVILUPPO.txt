@@ -1,0 +1,1246 @@
+DOWNLORE 0.9.0-beta.9 — Prova su Windows (Windows x64)
+================================================
+Versione di prova. La 0.8.0 resta la versione stabile: estrai questa in
+una cartella separata e conserva quella precedente.
+
+ATTENZIONE AL PROFILO: nome interno e appId non sono cambiati, quindi
+0.8.0 e le versioni 0.9 usano la stessa coda e le stesse impostazioni. Non
+aprirle insieme. Prima della prova copia la cartella
+%APPDATA%\lore-download. Dalla beta 7 anche l'EXE usa questa cartella; una
+versione compilata più vecchia può aver usato %APPDATA%\Lore Download, che
+resta dov'è. Il formato dei dati non è cambiato.
+
+NOVITÀ 0.9.0-beta.9 — INGLESE ED EXE FIRMATO
+
+LINGUA
+- Downlore parte in italiano se Windows è in italiano, in inglese in tutti gli
+  altri casi. In Impostazioni > Lingua si può scegliere a mano; la scelta vale
+  dal prossimo avvio. I lavori già in archivio conservano i testi con cui sono
+  stati salvati.
+- Schermata di avvio senza testo, uguale nelle due lingue.
+- Per chi modifica il codice: il testo italiano sta nel codice dentro tr(), la
+  traduzione in lang-en.js. tests/i18n.cjs segnala ogni frase senza inglese.
+
+CORREZIONI
+- Clip Editor, finestre basse: il pulsante per esportare non si sovrappone più
+  al formato quando è disattivato.
+- Il ? di Formato e Buffer non copre più il menu e non si deforma.
+
+EXE FIRMATO
+Per creare l'EXE portable firmato con SimplySign:
+  1. apri SimplySign Desktop e accedi con il codice dell'app sul telefono;
+  2. npm ci
+  3. npm run build:firmato
+Il comando trova il certificato, crea l'EXE nella cartella dist, lo firma con
+marca temporale e controlla la firma. Se qualcosa manca si ferma e lo dice.
+Con più certificati, prima del punto 3: $env:DOWNLORE_CERT="impronta"
+npm run build continua a creare l'EXE senza firma.
+
+NOVITÀ 0.9.0-beta.8 — SPIEGAZIONI
+
+- Accanto alle scelte meno intuitive c'è un ?: formati, qualità, intervallo,
+  varianti del Media Finder, formato e buffer del Live Recorder, motore di
+  cattura e canale degli aggiornamenti. Dice cosa fa ogni voce, quando
+  sceglierla, ed evidenzia quella attiva. Si chiude con Esc o cliccando fuori.
+- Eredita ora si chiama Come la coda.
+- Proporzioni del ritaglio: Auto e Libero facevano la stessa cosa, resta
+  Proporzioni libere.
+
+NOVITÀ 0.9.0-beta.7 — RECORDER, AVVIO, LOGO E COLORI
+
+LIVE RECORDER
+- Barra del file sotto il video, sempre visibile: prima indica cartella,
+  formato e spazio rimasto; durante, tempo, nome e dimensione; alla fine il
+  file pronto con Mostra nella cartella e Apri nel Clip Editor.
+- Con il browser le opzioni sono in schede: Area, Audio, Buffer, Programma,
+  Avanzate. Registra schermo o finestra cambia sorgente.
+- La cartella scelta per le registrazioni viene ricordata. Prima tornava alla
+  cartella Video a ogni avvio.
+- Audio di sistema e puntatore si cambiano anche con l'anteprima aperta:
+  l'anteprima riparte da sola e l'area scelta resta.
+
+AVVIO
+- Se il motore è già installato, Downlore è pronto subito. Prima cercava
+  aggiornamenti a ogni avvio e bloccava Avvia coda fino alla fine.
+- L'aggiornamento avviene in sottofondo, una volta al giorno, su una copia che
+  sostituisce il motore solo quando non c'è nulla in corso. Senza rete non
+  cambia nulla.
+- Al primo avvio, durante l'installazione dei motori, un riquadro dice a che
+  punto è. Le frasi scherzose accanto compaiono anche nelle anteprime lunghe.
+
+ASPETTO
+- Nuovo logo: una D con un play rivolto verso il basso. Il programma ora ha
+  un'icona su Windows; prima usava quella generica.
+- Blu, viola, verde e rosso più distinti, anche per chi ha difficoltà con
+  rosso e verde. Pulsanti e campi più leggibili.
+
+EXE PORTABLE
+- Si chiama Downlore e mostra un'immagine mentre si prepara. La cartella dei
+  dati resta %APPDATA%\lore-download.
+- L'EXE rifiuta le opzioni di avvio che permetterebbero di fargli eseguire
+  altro codice.
+
+NOVITÀ 0.9.0-beta.6 — CORREZIONI DAL COLLAUDO
+
+- Clip Editor: il numero di un intervallo è la sua posizione nell'elenco.
+  Eliminando il 2, il 3 diventa 2; portando il 3 in cima, diventa 1. Anche i
+  nomi dei file separati seguono l'elenco. Il colore resta quello di sempre.
+- Live Recorder: il contorno azzurro si vede su tutti e quattro i lati anche
+  se il video tocca i bordi della pagina, con Tutta la pagina e a schermo
+  intero. Sparisce prima di registrare. Il pulsante ora si chiama Nascondi
+  contorno o Mostra contorno, secondo quello che farà.
+
+NOVITÀ 0.9.0-beta.5 — CORREZIONI DAL COLLAUDO
+
+CLIP EDITOR
+- Le parti si possono segnare in qualunque ordine. Tornando indietro nel video
+  per segnare la parte successiva, Downlore scambiava i nuovi IN e OUT per una
+  correzione e perdeva la coppia precedente: restava solo l'ultima. Vale sia
+  per i tasti sia per i timecode scritti a mano.
+- Spostare un punto della stessa parte resta una correzione: se il nuovo tratto
+  tocca ancora quello vecchio, non si aggiunge nulla.
+- Dopo l'invio viene indicato quanti intervalli contiene il file unico; se è
+  segnata una sola parte, Downlore lo dice.
+- Video online: ogni parte ricevuta deve durare quanto richiesto. Se arriva
+  incompleta viene richiesta una seconda volta, poi Downlore propone di
+  scaricare il video completo, invece di consegnare un file con parti mancanti.
+
+NOVITÀ 0.9.0-beta.4 — CORREZIONI DAL COLLAUDO
+
+LIVE RECORDER
+- MP4 corretto: con la beta 3 tutti i fotogrammi finivano compressi in meno
+  di mezzo secondo. I lettori ne saltavano quasi tutti e mostravano immagini
+  a blocchi e incoerenti. Ora i tempi del file finito
+  vengono confrontati con quelli della registrazione; se non coincidono
+  l'MP4 non viene dichiarato pronto e la registrazione originale resta.
+- Le registrazioni della beta 3 si recuperano. Dalla cartella del progetto:
+  node ripara-registrazione.js "C:\percorso\Downlore-live-....mp4"
+  Crea un nuovo file accanto all'originale, che non viene toccato.
+- Scelta dell'area in un passaggio: entrando con una pagina aperta, Downlore
+  apre da solo l'anteprima e cerca il video. Restano tre scelte: Trova il
+  video, Regola a mano, Tutta la pagina. Usa quest'area e Annulla compaiono
+  solo mentre si regola a mano.
+- Registra funziona anche subito: prepara l'area e parte. Se non riconosce
+  il video si ferma e lo dice; premendo ancora riprende tutta la pagina.
+- Il contorno dell'area è azzurro, uguale sulla pagina e nell'anteprima.
+- Il bordo giallo attorno a tutto Downlore era quello con cui Windows segnala
+  una cattura: non viene più richiesto per la finestra di Downlore. Windows 10
+  non permette di toglierlo; non compare comunque nel video.
+
+CLIP EDITOR
+- Più parti segnate con IN e OUT entrano da sole nell'elenco: spostandosi
+  altrove e segnando un nuovo IN, la parte precedente viene conservata.
+  Aggiungi intervallo (A) resta disponibile ma non è obbligatorio.
+- L'ultima parte segnata viene sempre inclusa nell'esportazione; il pulsante
+  indica quante parti verranno esportate.
+- Taglio rapido di video online: se il sito consegna parti che non si possono
+  unire in modo pulito, Downlore lo dice e chiede il taglio preciso.
+
+NOVITÀ 0.9.0-beta.3 — CORREZIONI DAL COLLAUDO
+
+CODA
+- La percentuale non oscilla più tra due numeri vicini. Un calo più grande
+  resta visibile: indica una nuova traccia o una ripartenza reale.
+- La × su un download avviato o in pausa lo annulla: resta nella coda come
+  Annullato, con link e dati già scaricati. Non riparte da solo: usa Riprova.
+  Una seconda pressione lo rimuove; Annulla rimozione lo riporta.
+
+CLIP EDITOR
+- Un video si apre senza IN e OUT. Si esporta dopo averli segnati.
+- Tasto destro sulla timeline: elimina IN, OUT o entrambi. Vale anche
+  svuotare il campo del timecode. Ctrl+Z ripristina.
+- Intervalli: si riordinano anche trascinandoli. Numero, nome e colore
+  restano dell'intervallo in qualunque posizione. Nei file separati il numero
+  è quello dell'intervallo, non la posizione.
+- File separati / File unico è sempre visibile; File unico si attiva con
+  almeno due intervalli e mostra l'ordine.
+- Dopo Aggiungi alla coda l'elenco resta aperto. Esportando di nuovo puoi
+  sostituire gli estratti ancora in coda.
+- Dalla coda (forbici) e dall'archivio (Modifica intervalli) si riaprono gli
+  intervalli di un'esportazione.
+
+MEDIA FINDER
+- La tastiera passa in modo esplicito tra pagina web e barra degli indirizzi.
+
+LIVE RECORDER
+- Registra in MP4 (H.264) a 30 fotogrammi al secondo, pronto per il
+  montaggio. WebM resta disponibile in File. Il buffer usa ancora WebM.
+- Corretta la perdita di fotogrammi. Alla fine viene indicata la media reale.
+- I vecchi WebM si convertono dalla coda: File locali, poi formato MP4. Prima
+  il file convertito risultava a 1000 fotogrammi al secondo.
+- IN e OUT mostrano subito l'intervallo segnato; si ritrovano nel Clip Editor.
+- La registrazione continua mentre un'altra finestra copre Downlore. Una
+  finestra esterna deve invece restare visibile: molti programmi, coperti,
+  smettono di disegnarla.
+- Un'immagine ferma per più di 6 secondi non interrompe più la cattura.
+- Al primo uso il componente del browser viene ricompilato.
+
+NOVITÀ 0.9.0-beta.2 — PIÙ SCHERMI
+
+- Corretto: con schermi a ridimensionamento diverso (per esempio 150% e 100%)
+  il motore di cattura Windows poteva scegliere lo schermo sbagliato o non
+  trovarlo. Il difetto era presente anche nella 0.8.
+- Nell'elenco delle sorgenti ogni schermo riporta modello, risoluzione e se è
+  quello principale.
+- Spostando Downlore su un altro schermo, il browser integrato viene
+  riallineato una seconda volta quando Windows ha finito di cambiare scala.
+- Al primo uso il componente del browser viene ricompilato: serve qualche
+  secondo in più.
+- Se registri dal browser integrato, non spostare Downlore su uno schermo con
+  ridimensionamento diverso e non ridimensionarlo: la registrazione si ferma
+  e viene salvata fino a quel punto.
+- L'audio di sistema è quello del dispositivo predefinito di Windows, non
+  dello schermo scelto.
+- Da provare su Windows con due schermi reali.
+
+NOVITÀ 0.9.0-beta.1 — VERSIONE CONGELATA
+
+- Nessuna funzione nuova rispetto alla alpha 7. Fino alla 0.9.0 entrano solo
+  correzioni.
+- Dipendenze bloccate (package-lock.json): npm ci installa sempre le stesse.
+- L'EXE compilato non contiene più i test e i sorgenti del visualizzatore.
+- Nessuna prova eseguita su Windows prima della consegna: è lo scopo di
+  questa versione. Segui la checklist fornita insieme al pacchetto.
+
+NOVITÀ 0.9.0-alpha.7 — FILE UNICO E FOTOGRAMMI
+
+- Con almeno due intervalli scegli File separati o File unico. Il file unico
+  segue l'ordine dell'elenco. Le unioni vengono controllate prima di
+  salvare il file.
+- Se interrompi e riprendi, gli intervalli già pronti non si rifanno.
+- Taglio rapido: se le parti non si possono unire senza ricodifica,
+  Downlore lo dice e propone il taglio preciso.
+- Corretto: nel taglio preciso il primo fotogramma esportato è quello che
+  vedi a IN, l'ultimo quello che vedi a OUT. Prima poteva variare di uno.
+  OUT indica la fine di quel fotogramma: a 25 fps, 0,04 s dopo il suo inizio.
+  Vale anche mentre il video è in riproduzione.
+- Live Recorder: puoi segnare più coppie IN/OUT durante la registrazione. Un
+  secondo OUT corregge l'ultima. Aprendo il file nel Clip Editor diventano
+  intervalli.
+
+NOVITÀ 0.9.0-alpha.6 — TAGLIO
+
+- Nel Clip Editor scegli Taglio preciso o Taglio rapido.
+  Preciso: parte e finisce dove hai scelto, con ricodifica. Sui video
+  lunghi non rilegge più il file dall'inizio, quindi è più veloce.
+  Rapido: copia diretta in MP4, qualità originale. Può partire prima di IN,
+  dal fotogramma chiave precedente. Con i file locali lo scarto viene
+  mostrato prima di esportare.
+- Cambia il taglio rapido: il file ora inizia davvero dal fotogramma chiave.
+  Prima conteneva immagini nascoste prima di IN, visibili in alcuni programmi.
+- Il rapporto indica durata richiesta, durata ottenuta e scarto. Se un dato
+  non è misurabile, per esempio l'inizio di un taglio fatto dal sito, lo dice.
+- Se un sito non permette di scaricare solo la parte scelta, Downlore si
+  ferma e chiede: mostra dimensione (se nota) e durata del video completo. Con
+  Scarica tutto ed estrai lo scarica una volta sola e ne ricava tutti gli
+  estratti. Il video completo resta nella cartella di destinazione.
+
+NOVITÀ 0.9.0-alpha.5 — ANTEPRIME
+
+- La preparazione dell'anteprima si può annullare con il pulsante Annulla o
+  con Esc. I file parziali vengono eliminati; il tuo video non viene toccato.
+- Se annulli l'anteprima temporanea di un video già aperto, torna quella
+  precedente con IN, OUT e intervalli.
+- Un video già aperto in questa sessione riparte subito. Il programma tiene
+  le ultime 5 anteprime ed elimina le più vecchie, anche se il disco è
+  quasi pieno. Alla chiusura vengono eliminate tutte.
+- Impostazioni > Anteprime: spazio occupato e pulsante Libera spazio.
+- Il riquadro Anteprima pronta non resta più aperto.
+- L'esportazione usa sempre il video originale, mai l'anteprima.
+
+NOVITÀ 0.9.0-alpha.4 — TIMELINE
+
+- Miniature e forma d'onda nella timeline. Compaiono poco alla volta: puoi
+  usare subito player, IN, OUT e intervalli. Aumentando lo zoom vengono
+  create miniature più fitte.
+- Trascina i bordi della selezione per correggere IN e OUT; il video segue
+  il punto. Ogni trascinamento si annulla con un solo Ctrl+Z.
+- Rotella: scorre la timeline ingrandita. Ctrl + rotella: zoom sul puntatore.
+- Miniature e forma d'onda usano solo l'anteprima già creata sul PC. Con
+  l'anteprima diretta di un video online non sono disponibili: premi Crea
+  anteprima temporanea. Nessuno scaricamento parte da solo.
+- Aprendo un altro video o chiudendo il programma l'analisi si interrompe.
+
+NOVITÀ 0.9.0-alpha.3 — CLIP EDITOR
+
+- Corretto: un nuovo IN oltre l'OUT precedente resta dov'è il cursore; OUT
+  passa alla fine del video in attesa del nuovo punto. Vale anche al
+  contrario, per un OUT prima dell'IN.
+- Ctrl+Z annulla l'ultima modifica a IN, OUT ed elenco degli intervalli;
+  Ctrl+Y o Ctrl+Maiusc+Z la ripristina. Nei campi di testo annulla il testo.
+- A aggiunge l'intervallo (Invio continua a funzionare).
+
+NOVITÀ 0.9.0-alpha.2 — CLIP EDITOR
+
+- Più intervalli dallo stesso video: segna IN e OUT, premi Aggiungi
+  intervallo (o Invio) e ripeti. Puoi dare un nome, riordinare, correggere
+  e rimuovere. Ogni intervallo diventa un file separato, nell'ordine
+  dell'elenco: Nome - 01, Nome - 02... Le sovrapposizioni sono ammesse.
+- Se parti da un elemento della coda, gli estratti sostituiscono il video
+  completo solo dopo essere stati accodati tutti. Un'opzione permette di
+  tenere anche il video completo.
+- L'elenco non ancora accodato non viene conservato alla chiusura.
+- File unico da più intervalli: non ancora disponibile.
+- J, K, L, I, O funzionano anche con il cursore nei timecode, nei menu e
+  sui pulsanti. Restano testo solo nei campi Nome e indirizzo: premi Invio
+  o Esc per tornare al video. Lasciando il Media Finder la tastiera torna
+  all'applicazione (da confermare su Windows).
+- Simboli di trasporto disegnati, indipendenti dai caratteri installati.
+
+NOVITÀ 0.9.0-alpha.1
+
+- Nuova interfaccia in tutte le sezioni. I motori di download,
+  conversione e cattura non sono stati modificati.
+- Downloader: coda al centro, filtri per stato, avanzamento per elemento.
+  Seleziona una riga per modificarne le impostazioni nel pannello a
+  destra; ogni modifica viene salvata subito.
+- Media Finder: qualità selezionabile per il video della pagina.
+- Contenuti protetti da DRM: avviso immediato nel Media Finder e nel Live
+  Recorder, pulsanti disattivati con il motivo. Se la protezione compare
+  durante una registrazione, viene indicato il file già salvato. I
+  controlli di protezione sono invariati. Il segnale nero ha un messaggio
+  separato e non viene attribuito al DRM.
+- Live Recorder: barra rossa soltanto durante registrazione e salvataggio.
+- Rapporti ora si trova in Archivio, scheda Ultimo rapporto.
+- Caratteri inclusi (licenza SIL OFL 1.1, cartella fonts).
+- Dimensione minima della finestra: 900 x 600.
+- Da collaudare su Windows: allineamento del browser WebView2 nei
+  riquadri, cattura reale, DPI 125-150%, avviso DRM su siti reali.
+
+AVVIO
+Estrai la cartella lore-download e apri PowerShell al suo interno:
+  npm ci
+  npm start
+Consigliato Node.js 24 LTS per gli strumenti di build. Il runtime Electron
+è stato aggiornato al ramo stabile 45 (45.8.2) per il browser integrato; electron-builder è fissato a
+26.17.0. Le versioni di tutte le dipendenze sono in package-lock.json.
+Se Electron non si installa: rimuovi node_modules e ripeti npm ci.
+Serve anche il .NET 10 SDK x64, per il browser integrato.
+Per creare l'EXE portable: npm run build. Il file si trova in dist.
+Il primo avvio richiede Internet per installare yt-dlp, FFmpeg/FFprobe e Deno.
+Il pacchetto contiene i sorgenti, non un eseguibile o i motori offline.
+Il nome interno e l'appId sono invariati: archivio, bozza e impostazioni restano.
+
+STORICO
+
+VERSIONE 0.8.0 — FINALE
+
+- RC2 confermata dall’utente; simbolo pausa a due barre grafiche.
+- Nessun cambiamento a download, Recorder o profilo utente.
+- I test manuali Windows non eseguiti restano nel registro delle verifiche.
+
+NOVITÀ 0.8.0 RC2 — AVVISO RIPRESA
+
+- Se yt-dlp segnala esplicitamente che non riesce a riprendere,
+  Downlore mostra un avviso ambra nella riga e lo conserva nei dettagli,
+  nel rapporto finale e nell'archivio. Il batch non viene bloccato.
+- La percentuale reale torna a zero se il motore segnala il riavvio
+  del trasferimento e poi comunica lo zero. Un semplice calo di
+  percentuale o passaggio tra tracce non genera l'avviso.
+- Non è un test preventivo del server: la possibilità di ripresa
+  dipende dalla sorgente e dal formato, e alcune ripartenze possono
+  non avere un messaggio diagnostico riconoscibile.
+
+NOVITÀ 0.8.0 RC1 — PAUSA E RIPRESA PER RIGA
+
+- Durante un download remoto (anche in attesa di retry/rete), il
+  pulsante della singola riga diventa Ⅱ. Pausa in corso… fino
+  all'arresto confermato della singola acquisizione; poi In pausa con
+  ultima percentuale. Gli altri download continuano e lo slot si
+  libera. La pausa non è disponibile dopo l'acquisizione, durante
+  conversione o pubblicazione, né sui file locali.
+- Premi ▶ per riprendere: nello stesso batch il lavoro torna in
+  attesa e usa il prossimo slot libero; altrimenti parte come singolo
+  download. I lavori in pausa non partono con Avvia batch.
+- La pausa è registrata sul disco, conservata dopo riavvio e
+  conteggiata separatamente nel rapporto. La ripresa riusa la cartella
+  di lavoro a parità di impostazioni e richiede --continue sul motore;
+  è subordinata al server/formato. I byte non ancora scritti possono
+  andare persi e alcuni flussi ricominciano da zero. Se lo stop del
+  processo non è confermato, stato Interrotto e conservazione dei
+  dati, senza dichiarare una pausa sicura.
+- RC1 è candidata al rilascio, non ancora la stabile. Il collaudo
+  reale Windows (pausa, rete, exFAT, cattura, WebView2), build portable
+  e lock completo delle dipendenze restano gate della 0.8 stabile.
+  Pacchetto sorgenti, non installer.
+
+NOVITÀ 0.8.0-alpha.21 — AVVIO E FEEDBACK CONNESSIONE
+
+- Il campo URL rimane editabile fin dall'apertura. Mentre il registro
+  della coda si carica, puoi incollare link; i dati digitati vengono
+  uniti alla bozza salvata, senza sovrascriverla. Il pulsante Aggiungi
+  si abilita dopo il ripristino delle impostazioni, anche se il
+  controllo/aggiornamento dei motori è ancora in corso. Analisi,
+  download e operazioni che richiedono il motore restano sospesi fino
+  alla fine della preparazione. Indicazione discreta accanto al campo,
+  niente splash screen bloccante. Se il ripristino fallisce, il campo
+  resta accessibile per copiare il testo, senza sovrascrivere il profilo.
+- Quando parte un download remoto (anche dopo la riconnessione), lo
+  stato è Connessione in corso; l'ultima percentuale nota rimane
+  visibile fino alla prima reale progressione. Il processo principale
+  emette gli eventi di progresso da righe complete del motore e
+  ignora lo zero iniziale di un tentativo con un parziale già noto.
+  Se il server forza un nuovo trasferimento o cambia traccia,
+  la percentuale segue i dati reali, anche se più bassa.
+- Verificati ritardo del ripristino, aggiornamento in background,
+  unione bozza e nuovo testo, fallimenti startup e transizioni
+  attesa/reconnessione/trasferimento. Windows resta da collaudare.
+
+NOVITÀ 0.8.0-alpha.20 — ERRORE DNS MULTIRIGA
+
+- Il parser non cerca più soltanto l'ultima riga con ERROR:, ma legge
+  l'intero ultimo blocco di errore. yt-dlp può scrivere ERROR: da solo
+  e la descrizione (Failed to resolve, Errno 11001) nella riga seguente:
+  Alpha 19 ignorava questa descrizione e non entrava in attesa rete.
+- Test con log reale nel formato ricevuto (hostname anonimizzato),
+  duplicazione del blocco, CR/LF, ANSI, errori permanenti successivi e
+  simulazione di disconnessione di due minuti. Incluso test del
+  collettore stderr di produzione con processo locale reale.
+- Nessun cambiamento ai retry o al timeout della Alpha 19. Per il
+  download già in errore usa il pulsante Riprova senza cambiare
+  cartella/preset; i file parziali vengono riutilizzati dove possibile.
+  Ripeti la disconnessione con Attesa in assenza di connessione attiva
+  (30 minuti di default). Verifica su Windows ancora necessaria.
+
+NOVITÀ 0.8.0-alpha.19 — ATTESA RETE E RIPRESA
+
+- Impostazioni > Elaborazione > Attesa in assenza di connessione:
+  5 minuti, 30 minuti (default), 1 ora, illimitata, oppure disattivata.
+  Dopo un errore DNS/connessione, se entrambi i controlli HTTPS falliscono,
+  il lavoro resta In attesa di connessione. Controlli ripetuti ogni 5 s
+  dopo l'esito precedente (timeout massimo per controllo: 4 s).
+  Il limite si applica a ciascuna attesa; i tentativi del motore già in
+  corso hanno tempi propri. Una volta tornata la rete riprova senza
+  spendere il budget dei retry per errori del server, anche se impostato
+  a zero. Quando almeno un controllo riesce, gli errori temporanei del
+  sito seguono il backoff limitato Alpha 18; gli errori permanenti
+  restano errori. STOP e chiusura interrompono anche l'attesa.
+- I controlli usano richieste HEAD HTTPS ai due endpoint fissi
+  www.google.com/generate_204 e www.cloudflare.com/cdn-cgi/trace, senza
+  inviare URL dei video, cookie o credenziali, senza redirect. Il probe
+  è condiviso tra i download concorrenti. È una stima di connettività:
+  proxy obbligatori, firewall o blocco di entrambi gli endpoint possono
+  causare falsi offline; in tal caso disattiva l'attesa automatica.
+- Alla scadenza dell'attesa il lavoro resta Interrotto (non Errore).
+  STOP e chiusura confermata sono identificate con un evento esplicito.
+  I vecchi errori che riportano esplicitamente Annullato/Chiusura in corso
+  sono migrati; non si trasformano indiscriminatamente errori HTTP o
+  problemi a disco in interruzioni.
+- Ultima percentuale nota nel registro di lavoro (checkpoint circa ogni
+  2 s e al termine controllato). La riga Interrotto ha barra ambra,
+  ultimo avanzamento della traccia download oppure della conversione,
+  e azione Riprendi. Non è una percentuale complessiva delle diverse
+  tracce, né una garanzia di ripresa byte per byte. I lavori precedenti
+  ad Alpha 19 possono essere privi della percentuale. Dopo crash non
+  confermato, i vecchi parziali sono preservati ma può servire una nuova
+  cartella di lavoro (per evitare un conflitto con processi orfani).
+- Collaudo: con motori già installati, avvia un download di prova di
+  contenuti propri/non protetti, disconnetti la rete per almeno due
+  minuti, verifica Attesa connessione e poi riattiva Internet. Prova
+  anche STOP durante l'attesa e una chiusura normale con conferma a
+  metà trasferimento: alla riapertura verifica Interrotto, percentuale
+  e ripresa. Per errore permanente verifica che appaia Errore.
+  I test automatizzati simulano rete, orologio, chiusura e motore di
+  download; il collaudo con yt-dlp e Windows reali resta necessario.
+
+NOVITÀ 0.8.0-alpha.18 — RECUPERO CONNESSIONE (STORICO)
+
+- Corretto il retry per errori DNS di yt-dlp/Windows, incluso
+  Failed to resolve / Errno 11001 / getaddrinfo failed.
+- Errori DNS e di connessione: attese di 15, 30, 60 secondi (in base
+  al numero di retry abilitati). Con 2 retry, 45 secondi di attesa
+  cumulativa, oltre alla durata dei tentativi del motore. HTTP
+  temporanei: 3, 6, 12 secondi. Nessun retry per errori permanenti.
+- Si mantiene la stessa cartella di lavoro e si richiede --continue:
+  il server e il formato devono consentire la ripresa del parziale.
+  STOP annulla anche l'attesa; in coda è visibile Attesa rete e nei
+  dettagli la causa del retry e l'eventuale errore finale.
+- Collaudo: Impostazioni > Elaborazione > Retry automatici = 2.
+  Avvia un download di prova di contenuti propri/non protetti,
+  interrompi la rete per 30 secondi e riattivala senza premere STOP.
+  Verifica il retry e il file finale. Per un elemento già fallito
+  usa il tasto ↻, senza rimuoverlo o cambiare destinazione/preset.
+- Il test riproduce il messaggio DNS reale con orologio simulato e
+  verifica due retry e riuso del parziale. Collaudo reale Windows
+  ancora necessario prima di RC1.
+
+NOVITÀ 0.8.0-alpha.17 — FILE SYSTEM, SPAZIO DISCO E HARDENING
+
+- La pubblicazione prova gli hard link dove disponibili. Su Windows,
+  se non supportati, utilizza uno spostamento esclusivo nativo, senza
+  sovrascrittura né copia su un altro volume, mediante Windows PowerShell.
+  Per i download il registro salva dimensione e SHA-256 prima dello
+  spostamento; il recupero verifica il contenuto prima di confermare
+  il risultato. Il Recorder e le esportazioni del buffer usano lo stesso
+  meccanismo di pubblicazione. L'hash può richiedere tempo sui file grandi.
+- Obiettivo: supportare exFAT senza riformattazione. Il supporto nativo
+  è stato simulato nei test, non ancora provato su Windows/exFAT reali.
+  FAT32 resta limitato a 4 GiB meno un byte per singolo file; SMB/NAS
+  dipendono dal server e dalla condivisione. Se la pubblicazione sicura
+  non è disponibile o PowerShell è bloccato, il parziale è conservato.
+- Quando il sistema fornisce lo spazio libero, riserva di 256 MiB e
+  controlli durante trasferimenti, copie, anteprime e acquisizioni.
+  Cache anteprime: obiettivo di 4 GiB, pulizia dei soli file riconosciuti,
+  senza eliminare le anteprime più recenti ancora in uso. Il limite è
+  periodico, non una quota rigida. Buffer: fino a 5 GiB più tolleranza
+  di 64 MiB per i segmenti; possibili eccedenze temporanee.
+  Non rimuovere i file di lavoro residui senza verificarli.
+- Log dei motori limitati in memoria; watchdog di inattività di tre
+  minuti, con attività delle scritture considerata. Verifica checksum
+  dei nuovi pacchetti FFmpeg/FFprobe, Deno e del binario iniziale yt-dlp;
+  installazione FFmpeg/Deno con staging, backup e recupero da interruzione.
+  I motori già validi non vengono reinstallati automaticamente.
+- Riduzione dei dati sensibili nei rapporti e neutralizzazione delle
+  formule CSV; controllo della provenienza IPC e policy dei contenuti UI.
+  La cronologia privata conserva i link per retry/ripristino; i vecchi
+  rapporti già esportati non vengono modificati. La redazione è
+  best-effort: un token racchiuso nel percorso URL può restare visibile.
+- Il timer di durata REC usa il clock monotono anziché l'orologio di
+  sistema; la pianificazione resta basata sull'orario locale.
+- Adattatore di pubblicazione separato in vista di macOS, ma questa
+  distribuzione resta Windows x64. Nessun pacchetto Mac è incluso.
+
+COLLAUDO ALPHA 17
+Ripetere i test Alpha 16 sia su NTFS sia su un volume exFAT di prova
+(con contenuti propri/non protetti). Provare anche un conflitto di nome,
+download + conversione, Recorder, buffer ed esportazione, STOP e retry,
+nonché un riavvio dopo interruzione. Verificare che i file preesistenti
+restino intatti e che il file finale sia riproducibile, anche oltre 4 GiB
+su exFAT. Verificare i motori al primo avvio e dopo aggiornamento.
+Qui npm test ha superato 28 script con 34 gruppi PASS, inclusi test
+con FFmpeg reale e simulazione dello spostamento Windows. Il test
+Windows, il build portable e il lock delle dipendenze restano aperti.
+
+NOVITÀ 0.8.0-alpha.16 — INTEGRITÀ E RECUPERO (STORICO)
+
+Questa alpha attua la prima fase dell'audit, non aggiunge funzioni di editing.
+- Ogni lavoro usa una cartella .downlore-work-* univoca nella destinazione.
+  Il motore non può riusare i file finali già esistenti: un percorso di
+  acquisizione esterno alla cartella di lavoro viene rifiutato. L'opzione
+  elimina originali riguarda esclusivamente l'originale acquisito da
+  quel lavoro, verificato per identità. Un file locale non viene mai mosso
+  né eliminato. Se mantieni l'originale, viene pubblicato con nome univoco.
+- Copia/conversione in staging, controllo del file e pubblicazione atomica
+  senza sovrascrittura (hard link sullo stesso volume). Alpha 16
+  era limitata ai volumi compatibili come NTFS; Alpha 17 aggiunge
+  il fallback nativo Windows descritto sopra. Se non c'è un metodo
+  sicuro, il lavoro resta conservato e viene mostrato un errore.
+  Il Recorder conserva il WebM raw se la finalizzazione non è possibile.
+- Il registro download-journal nella cartella dati dell'app conserva
+  l'identità di ciascun lavoro e l'intenzione di pubblicazione prima
+  della comparsa del risultato. Al riavvio controlla il file effettivo:
+  i completati recuperabili passano nell'archivio e non vengono replicati.
+  Gli incompleti rimangono in coda, Interrotto. Riprova riutilizza lo stesso
+  lavoro dopo uno STOP confermato, se il motore supporta la ripresa. Dopo
+  un crash improvviso con motore potenzialmente ancora attivo, la vecchia
+  cartella resta conservata e la ripresa può ripartire in una nuova cartella.
+  Se modifichi i parametri, il tentativo originale resta preservato.
+  Se vuoi un nuovo download di un elemento completato, usa Rimetti in coda.
+- Durante un batch, la chiusura chiede conferma e attende l'arresto dei
+  processi. Su Windows viene richiesto l'arresto dell'albero con taskkill
+  /T /F; eventuali fallimenti sono segnalati. Il collaudo con yt-dlp e
+  FFmpeg reali su Windows è ancora necessario. Non aprire due istanze:
+  la seconda porta in primo piano quella già esistente.
+- Impostazioni: scrittura sincronizzata e copia last-good; il recupero
+  dopo corruzione conserva anche il JSON originale danneggiato.
+- Recorder: se flush/chiusura del file fallisce non viene dichiarato
+  successo; resta il parziale. Se la sorgente o la sessione si chiudono
+  durante l'avvio, il file/buffer appena aperto viene arrestato in modo
+  controllato. La finalizzazione non sovrascrive un file già presente.
+
+COLLAUDO MIRATO (cartella NTFS di prova e contenuti propri/non protetti)
+1. Scarica o converti due volte lo stesso video, con l'eliminazione degli
+   originali attiva al secondo passaggio: il file precedente deve restare.
+2. Avvia un batch e chiudi la finestra: scegli prima Continua, poi
+   Interrompi e chiudi. Controlla in Gestione attività il termine di yt-dlp
+   e dei relativi FFmpeg; al riavvio riprova un elemento interrotto.
+3. Prova il server locale retry:demo come descritto più sotto: STOP
+   durante il retry e ripresa manuale. Un job completato deve comparire
+   una sola volta nell'archivio. I file di lavoro residui sono esposti
+   nel dettaglio/rapporto; non cancellarli prima di verificarli.
+4. Su una cartella di prova, simula un'interruzione improvvisa mentre
+   converti o registri. Al riavvio controlla coda e file parziali.
+5. Registra una sorgente di prova, STOP e verifica che il WebM finale si
+   apra. Prova la chiusura durante REC: deve rimanere la guardia esistente.
+
+Test locali: npm test oppure npm run test:reliability. La suite combina
+test simulati con FFmpeg/FFprobe reali, crash/collisioni simulati e
+terminazione di un gruppo di processi su POSIX. Windows, WebView2, build
+portable e terminazione reale dell'albero Windows restano da collaudare.
+
+NOVITÀ 0.8.0-alpha.15 — TIMECODE, CODA, RETRY E RAPPORTI
+
+- Recorder: il timer e gli IN/OUT mostrano HH:MM:SS.mmm, con il clock
+  monotono della registrazione e aggiornamento grafico più frequente.
+  Non è un numero di frame: la cadenza può variare e la precisione del
+  taglio effettivo dipende dal video, dal codec e dall'editor.
+- Il pulsante ⚙ su ogni riga della coda modifica formato, limite di
+  qualità, sottotitoli IT/EN, cartella e priorità. Eredita i valori del
+  batch o del Clip Editor se non specifichi un override. I file locali
+  ignorano qualità web e sottotitoli; Originale copia il file locale
+  nella destinazione se è diversa dalla cartella originaria.
+- Impostazioni > Elaborazione > Retry automatici (0–3, default 2).
+  Solo errori temporanei del download (ad esempio HTTP 503, timeout o
+  connessione interrotta). Attese progressive aggiornate in Alpha 18:
+  DNS/rete 15, 30, 60 secondi; HTTP temporanei 3, 6, 12 secondi.
+  Nessun retry automatico per DRM, 401/403/404/410/429, formato non
+  disponibile, conversione o spazio su disco. I tentativi interni del
+  motore yt-dlp sono distinti dai retry Downlore.
+- ↻ accanto a un elemento in Errore/Interrotto riprova solo quella riga.
+  Mantiene impostazioni e ID della coda. La ripresa .part è richiesta al
+  motore: funziona dove il tipo di flusso/server la consente. Altrimenti
+  il motore può ricominciare il trasferimento. STOP annulla anche
+  l'attesa di retry. Gli elementi già completati restano in archivio.
+- Rapporti: durata, risoluzione, peso, codec, contenitore e operazione
+  finale effettivi. Le colonne possono essere non disponibili se FFprobe
+  non riesce a leggerle. Appare il numero di tentativi Downlore.
+  Se le destinazioni sono diverse, usa il percorso o la cartella
+  di ciascun elemento nell'archivio. I problemi di registro accessorio
+  dopo l'output non invalidano un file già prodotto.
+
+COME SIMULARE IL RETRY (nessun sito esterno necessario)
+
+1. Avvia Downlore come al solito e seleziona una cartella di prova.
+2. In un secondo PowerShell nella cartella lore-download, esegui:
+     npm run retry:demo
+   Il server è locale, sulla porta 8765, e inizialmente risponde HTTP 503.
+   Il video di test è una sequenza sintetica silenziosa inclusa nel ZIP.
+3. Incolla in Downlore:
+     http://127.0.0.1:8765/retry-test.mp4
+   Usa Formato Originale e Qualità Massima; imposta 2–3 retry automatici.
+   Avvia la riga. Appena compare "Riprova", scrivi ok nel secondo
+   PowerShell e premi Invio. Il successivo tentativo dovrebbe scaricare
+   il video. La verifica del server locale e della logica retry è inclusa
+   in npm run test:retry. Il comportamento reale di yt-dlp va verificato
+   su Windows.
+4. Per il retry MANUALE, usa Retry automatici = 0 e digita fail nel
+   server. Avvia una nuova riga (nuova cartella, se il video è già stato
+   scaricato); attendi Errore. Digita ok, poi clicca ↻ sulla riga.
+5. Per provare l'annullamento, ripeti con fail, 3 retry e premi STOP
+   mentre compare Riprova. Non devono partire nuove acquisizioni.
+6. Ctrl+C nel PowerShell del server per arrestare la prova.
+
+NOVITÀ 0.8.0-alpha.14 — REC PROGRAMMATO E TRASPORTO FRAME
+
+- In Registrazione, apri Registrazione programmata dopo avere selezionato
+  e verificato l’anteprima e il ritaglio. Specifica data/ora locali (entro
+  24 ore; vuoto per iniziare subito) e durata da 1 a 720 minuti. Premi
+  Programma REC. Conto alla rovescia, arresto automatico e salvataggio
+  usano il normale motore di registrazione. STOP annulla il timer in attesa
+  o ferma la registrazione già iniziata.
+- Lascia Downlore aperto, visibile e il PC attivo: non è un servizio in
+  background e non risveglia il PC. Se l’avvio viene mancato di oltre
+  10 secondi, il timer si annulla. Il timer non sopravvive al riavvio e non
+  riapre una sorgente persa. La durata decorre dall’effettivo avvio di REC.
+- Il motore WGC attende il prossimo fotogramma disponibile, senza fare
+  polling ogni 12 ms quando non ci sono frame. Una richiesta in volo,
+  solo l’ultimo frame disponibile, timeout e annullamento al rilascio.
+  Qualità e percorso di cattura invariati; prestazioni reali da misurare
+  su Windows.
+- Il progetto dell’applet in sovrimpressione non è implementato in questa
+  versione.
+
+NOVITÀ 0.8.0-alpha.13 — FOCUS MEDIA FINDER
+
+- Dopo il Recorder, il layout viene sincronizzato prima di trasferire
+  la tastiera al campo URL. Il browser viene riabilitato solo dopo il
+  focus del campo; ogni nuovo clic può recuperare un focus perso.
+- Ctrl+L seleziona l’indirizzo. Nessun riavvio del browser o del profilo.
+
+NOVITÀ 0.8.0-alpha.12 — RITAGLIO LOCALE E INTERFACCIA PIÙ LEGGERA
+
+- Regola area nella barra grande funziona anche con l'anteprima chiusa:
+  apre il segnale e avvia direttamente il ritaglio, senza premere i
+  comandi dell'anteprima piccola.
+- Sostituito l'editor dentro le pagine web con un editor locale Downlore.
+  Mostra nello stesso spazio del browser un fotogramma fermo della
+  sorgente già autorizzata alla risoluzione di cattura. Il fotogramma
+  rimane in memoria e non viene salvato. Durante la modifica il browser
+  è temporaneamente nascosto, non viene navigato e la visione riprende
+  alla conferma o all'annullamento. Il video di origine può avanzare.
+- Trascina l'interno del rettangolo per spostarlo, un bordo o una delle
+  otto maniglie per ridimensionarlo, Shift + trascina per un nuovo
+  rettangolo. I tasti freccia spostano l'area di un pixel (Shift: 10).
+  Conferma con ✓/Invio, annulla con ×/Esc. REC/Buffer restano bloccati
+  finché non è stato ripristinato il browser; nessuna modifica alle
+  restrizioni di acquisizione delle sorgenti protette.
+- Prima pulizia grafica: strumenti del browser, del ritaglio e della
+  registrazione raggruppati; più compatta la barra. Le azioni di conferma
+  e annullamento appaiono solo durante la modifica, senza ridimensionare
+  la finestra; eliminati REC/STOP duplicati nel pannello inferiore quando
+  il browser è integrato. Stato su una sola riga con tooltip e altezza
+  fissa: non può più alterare la geometria di cattura a ogni messaggio.
+  Restano i controlli manuali e numerici dell'anteprima del segnale.
+- Test automatici: geometria, gesti, apertura diretta, ripristino del
+  browser e blocco registrazione. Collaudo reale del nuovo editor e
+  layout con WebView2 su Windows da effettuare.
+
+NOVITÀ 0.8.0-alpha.11 — RITAGLIO INTERATTIVO NEL BROWSER
+
+- Nel Live Recorder con il browser integrato, apri l'anteprima e premi
+  Regola area. Il rettangolo parte dal ritaglio esistente, se presente.
+  Trascina l'interno per spostarlo, le otto maniglie per ridimensionarlo,
+  oppure Shift + trascinamento per disegnare una nuova area. Conferma
+  con il pulsante ✓ oppure annulla con × (o Esc nel browser). La scelta
+  è libera, con sincronizzazione dell'anteprima e dei valori in pixel.
+- Il contorno passivo resta disponibile con Mostra area. Solo la modalità
+  Regola area intercetta il mouse. Durante questa modalità, REC, Buffer,
+  ridimensionamento del pannello e navigazione vengono sospesi.
+  Il motore verifica la rimozione dell'editor e della guida prima di REC.
+  Se il sito non permette il contorno interattivo (ad es. schermo intero),
+  resta disponibile la regolazione manuale nell'anteprima del segnale.
+- Migliorata la spiegazione quando il browser interno è in sola
+  riproduzione. Un segnale nero può avere cause grafiche o tecniche;
+  invece lo stato di sorgente protetta è separato dalla qualità del
+  segnale. Il motore Compatibilità (Chromium) già presente e Windows
+  Graphics Capture restano selezionabili per sorgenti acquisibili.
+  Nessun cambiamento ai controlli sulle sorgenti protette.
+- Verificati i test automatici della geometria, sincronizzazione,
+  annullamento, scadenza, blocco di REC e pulizia; verifica reale
+  dell'interazione con WebView2 da effettuare su Windows.
+
+NOVITÀ 0.8.0-alpha.10 — RENDERING DEL BROWSER (DIAGNOSTICA)
+
+- In Impostazioni > Browser integrato, scegli Automatico (hardware se
+  disponibile) oppure Rendering software — modalità diagnostica.
+  Applica e riavvia browser. Electron e FFmpeg non vengono modificati.
+- Il browser chiude il proprio processo, attende il rilascio del profilo
+  WebView2 e riapre la pagina attuale. Cookie e dati persistenti restano
+  nello stesso profilo. Le sessioni non persistenti, la posizione di
+  riproduzione e la cronologia della scheda non sono garantite al riavvio.
+  Il cambio viene rifiutato durante REC, Buffer, anteprima armata o analisi.
+- La preferenza è indipendente dai dati della coda ed è salvata solo se il
+  cambio riesce. Se il profilo è ancora in uso, il programma non tenta
+  di aprirlo contemporaneamente con opzioni diverse. Chiudi altre
+  finestre Downlore e riprova; torna sempre ad Automatico quando il test
+  è terminato. L'interfaccia riporta la modalità richiesta e accettata
+  dal componente, non una misura certa dell'utilizzo reale della GPU.
+- Il rendering software è un test sperimentale su fonti non protette.
+  Può aumentare utilizzo CPU, temperatura e fotogrammi persi. La visione
+  di pagine riconosciute come protette è disponibile solo tornando al
+  rendering automatico; i blocchi di acquisizione restano attivi.
+- La prima apertura del browser può richiedere la ricompilazione del
+  componente WebView2 (.NET 10 SDK x64); i dati del browser restano nella
+  cartella profilo esistente. Su Chromium/Electron di fallback il nuovo
+  comando non è disponibile. Testare separatamente fluidità, audio,
+  sincronismo e qualità di cattura usando una sorgente di prova propria.
+  Test automatici JS eseguiti; compilazione e prova reale del componente
+  Windows WebView2 da effettuare sul PC Windows.
+
+NOVITÀ 0.8.0-alpha.9 — GUIDA DI RITAGLIO E DISCLAIMER
+
+- Al primo avvio viene mostrato un disclaimer sull'utilizzo responsabile
+  del programma. Premi Ho compreso per continuare oppure Esci.
+  La presa visione è salvata localmente in usage-notice.json, distinta
+  dalle impostazioni e dall'archivio. Ricompare se il testo viene
+  aggiornato (nuova versione del disclaimer) o il file non è leggibile.
+- Il disclaimer resta consultabile in Impostazioni > Informazioni.
+  Le caselle di autorizzazione ripetute sono state eliminate dal batch,
+  dal Clip Editor, dal Media Finder e dal Live Recorder.
+  La presa visione non costituisce un'autorizzazione per opere di terzi.
+  Le restrizioni sulle sorgenti protette restano invariate.
+- Nel Live Recorder con browser integrato, il pulsante Mostra area
+  replica nel browser il contorno del ritaglio selezionato. Segue il
+  rilevamento, la selezione manuale, le proporzioni e le coordinate.
+  Il contorno è attivo come impostazione iniziale; si può disattivare
+  anche da Anteprima segnale. Non intercetta mouse o tastiera.
+- Prima della scansione dei fotogrammi, di REC o Buffer, la guida viene
+  nascosta. Il motore aspetta la rimozione e blocca eventuali disegni
+  concorrenti durante la registrazione. L’anteprima attende brevemente
+  l'aggiornamento del segnale prima del campionamento; il contorno è
+  disegnato all'esterno del rettangolo di ritaglio, senza riempimento.
+  Se non può essere nascosto, la cattura non parte.
+- Alla fine di REC/Buffer, se l'anteprima resta aperta e Mostra area
+  è attivo, la guida ritorna. In modalità fullscreen nativa del sito
+  o su pagine con particolari stili potrebbe non essere visibile:
+  il contorno dell'anteprima segnale rimane disponibile.
+- L'host WebView2 non è stato modificato rispetto ad alpha.8 e può
+  riutilizzare il componente già compilato. Test automatici della
+  nuova logica: disclaimer, rimozione e timeout guida, sincronizzazione,
+  riarmo e blocco durante REC/Buffer. Il collaudo visivo su Windows
+  rimane necessario.
+
+STORICO 0.8.0-alpha.8 — PANNELLO REGOLABILE E CONTROLLO BROWSER
+
+- Menu File/Edit/View/Window rimosso; rimane la barra di titolo Windows.
+- Il browser nativo riceve le coordinate fisiche dello spazio di
+  visualizzazione: non usa più soltanto la proporzione dell'intera
+  finestra. Questo mira a eliminare l'invasione della barra in alto e
+  le differenze di DPI. L'host viene ricompilato al primo utilizzo.
+- Trascina la maniglia orizzontale tra il browser e i controlli in basso.
+  Su/giù con la tastiera quando la maniglia ha il focus; doppio clic
+  per tornare alla misura predefinita. L'altezza viene ricordata.
+- Se l'anteprima è attiva, viene chiusa prima di regolare l'altezza e
+  riaperta automaticamente al rilascio, con un nuovo rilevamento area.
+  Se Windows non concede l'apertura automatica, premi Apri anteprima.
+  Durante REC/Buffer o salvataggio, la maniglia è bloccata: la geometria
+  e la risoluzione della registrazione in corso non vengono alterate.
+- Il browser viene riabilitato esplicitamente entrando nel Recorder:
+  una richiesta di focus sulla barra indirizzi non può più lasciarlo
+  disabilitato a tempo indefinito. Il pulsante Controlla browser
+  consente di restituirgli il focus di mouse e tastiera.
+- Si può continuare a navigare nel browser anche dopo un cambio pagina:
+  l'anteprima della vecchia pagina viene revocata, e se la nuova pagina
+  è acquisibile si può aprire una nuova anteprima. Le protezioni e i
+  normali vincoli di cattura restano invariati.
+- Verificati 16 gruppi di test automatici, compresi quelli del resize,
+  riarmo, focus, coordinate fisiche e stato del browser. Il collaudo
+  visuale e la compilazione dell'host C# su Windows rimangono necessari.
+
+STORICO 0.8.0-alpha.7 — BROWSER A TUTTA LARGHEZZA
+(il dock fisso è stato sostituito in alpha.8)
+
+- Media Finder: correzione della gestione del focus della barra indirizzi;
+  il testo digitato non viene sovrascritto dagli aggiornamenti del sito.
+  Premi Invio/Vai per navigare, Esc per annullare.
+- Il titolo ha spazio per più righe e il browser nativo resta sotto
+  l'intestazione. Il Finder non ha più un limite artificiale di larghezza.
+- Dal Media Finder premi Live Recorder: Downlore massimizza la finestra
+  e tenta automaticamente l'apertura dell'anteprima. Non avvia REC.
+  Se Windows/Chromium non concede l'anteprima, premi Apri anteprima.
+- Il browser occupa tutta la larghezza; i pulsanti principali sono
+  nella barra superiore, gli altri controlli e il monitor nel dock
+  inferiore. Scorri i pannelli del dock per i controlli avanzati.
+  Le frecce orizzontali funzionano se la pagina stessa ha una zona
+  scorrevole orizzontale. Il sito è navigabile nel normale viewport
+  del browser, senza pannello
+  laterale stretto. Per ottenere il massimo, fai entrare il player
+  intero nella vista (modalità teatro, se prevista dal sito).
+- Rilevamento area: prima misura il rettangolo del player HTML5 (anche
+  fermo o con slide statiche), poi usa l'analisi dei pixel se il player
+  non è accessibile. Iframe di altra origine e player particolari
+  possono richiedere il ritaglio manuale. Un player parzialmente fuori
+  vista deve essere riposizionato. Controlla sempre il contorno.
+- Il selettore Auto / Libero / 16:9 / 9:16 / 4:3 / 1:1, vicino
+  ai comandi di ritaglio, permette di estendere l'area senza perdere
+  le parti statiche. Un rapporto che non entra non viene forzato.
+- La barra mostra la dimensione effettiva del segnale o del ritaglio:
+  non si tratta della qualità nominale del video online. La risoluzione
+  resta limitata all'area fisica del player catturata sul monitor.
+- Il pulsante Media Finder chiude l'anteprima e torna alla pagina,
+  purché REC/Buffer non siano in corso. Non ridimensionare o minimizzare
+  durante la cattura. L'host WebView2 verrà ricompilato al primo avvio.
+- La logica della nuova disposizione è stata verificata con test
+  automatici; il rendering e il componente WebView2 nativo vanno
+  collaudati sul Windows reale.
+  Il comportamento delle protezioni resta invariato.
+
+STORICO 0.8.0-alpha.6 — BROWSER IN UNA SOLA FINESTRA, FINDER E WGC
+(la disposizione del Recorder è stata sostituita in alpha.7)
+
+MEDIA FINDER (GENERALE)
+- Rilevamento su due livelli: richieste multimediali effettive (file e
+  manifest come in precedenza) e link della pagina video. Il controllo
+  dei metadati del motore e una scansione periodica dei player HTML5
+  possono identificare una pagina anche se non compare un file singolo.
+- Le pagine YouTube watch, shorts, live e youtu.be vengono normalizzate
+  al link del video; la navigazione interna aggiorna la scheda. Non
+  vengono proposti i frammenti temporanei come file completi.
+- Per altri siti, il Finder usa la pagina riconosciuta dal motore o
+  la presenza di un player visibile. «Link verificato» indica metadati
+  video ottenuti dal motore; «da verificare» non promette il download.
+  Su siti con player particolari, iframe, autenticazione o restrizioni
+  possono essere disponibili solo alcune informazioni. Le protezioni
+  rilevate impediscono l'acquisizione.
+
+LIVE RECORDER
+1. Apri un video normalmente acquisibile nel Media Finder e premi
+   «Live Recorder». Il player resta nella stessa finestra di Downlore:
+   browser a sinistra, controlli scrollabili a destra.
+2. «Apri anteprima» acquisisce la sola area del browser (non i comandi
+   del Recorder). Il profilo e la pagina restano gli stessi.
+3. Controlla segnale, audio e puntatore. Usa il crop automatico o
+   manuale per escludere eventuali parti della pagina non desiderate;
+   poi REC o Buffer con le normali opzioni.
+4. Durante l'acquisizione integrata, evita di ridimensionare o
+   minimizzare la finestra principale, cambiare pagina o la geometria
+   del browser: se cambia l'area, il Recorder interrompe la cattura
+   e conserva quanto scritto. Per tornare al Finder, ferma REC e
+   chiudi l'anteprima.
+- Il comportamento si applica ai siti in generale, non solo a YouTube.
+  Non modifica i meccanismi di protezione dei contenuti. In caso di
+  protezione rilevata o cambio pagina, la sorgente viene revocata.
+
+MOTORE DI CATTURA
+- Nuovo «Windows Graphics Capture» (default sperimentale) usa il
+  filtro gfxcapture di FFmpeg 8.1 o successivo e imposta l'opzione
+  capture_cursor per includere/escludere il puntatore. Funziona con
+  finestre e monitor identificabili in modo univoco. La modalità
+  Compatibilità conserva il backend Chromium precedente, che può
+  includere il puntatore anche se richiesto diversamente.
+- Se il filtro manca, premi «Aggiorna FFmpeg»: verifica checksum,
+  estrae e verifica il motore prima di sostituirlo. Se non riesce,
+  mantieni la versione precedente. In alternativa seleziona
+  Compatibilità. Non si passa automaticamente a una sorgente diversa.
+- Il nuovo prototipo trasporta fotogrammi JPEG (qualità alta) in
+  memoria verso la canvas del Recorder, poi usa il flusso WebM già
+  esistente. Non salva una seconda copia; la ricodifica e la cattura
+  audio Chromium separata possono aumentare CPU e latenza. Verifica
+  fluidità, sincronizzazione A/V e qualità sul tuo PC.
+- Per associare in modo sicuro il monitor selezionato al suo handle
+  nativo, l'host WebView2 verrà ricompilato al primo utilizzo necessario.
+- L'esclusione ora è configurata nel motore WGC, ma la sua effettiva
+  resa e il comportamento del browser incorporato non sono stati
+  collaudati sul Windows reale. 15 gruppi di test automatici (inclusi
+  simulazione di avvio WGC, crop, logica di monitor/finestre, pagina
+  generica, YouTube SPA, protezione, buffer e regressioni) passati.
+  Il nuovo componente C# non è stato compilato nell'ambiente Linux.
+
+STORICO 0.8.0-alpha.5 (COMPORTAMENTO SOSTITUITO) — BROWSER INTEGRATO COME SORGENTE
+1. Nel Media Finder apri una pagina normalmente acquisibile e avvia
+   il video. Attendi che la navigazione sia terminata.
+2. Premi «Live Recorder» nella barra del browser. La sorgente
+   «Browser integrato» viene selezionata automaticamente. Puoi anche
+   sceglierla direttamente dal Live Recorder.
+3. Premi «Apri anteprima». Lo stesso browser viene temporaneamente
+   spostato nella finestra «Downlore — Browser Live», gestita dall'app:
+   non serve scegliere una finestra esterna né copiare il link. Il
+   profilo, il login e la pagina vengono riutilizzati senza ricaricarli
+   dall'app. Alcuni siti possono modificare autonomamente la riproduzione
+   al cambio di visibilità o dimensione della pagina.
+4. Torna ai controlli del Recorder (ALT+TAB se la finestra è davanti).
+   Usa Rileva area video o regola il crop, verifica audio e segnale,
+   poi avvia REC o Buffer con le normali opzioni. In questa versione
+   l'audio è ancora quello di sistema; può includere altre app.
+5. Ferma REC/Buffer, poi «Chiudi anteprima». Torna al Media Finder per
+   riprendere la stessa pagina. Chiudendo la finestra Browser Live
+   o cambiando pagina durante l'acquisizione, il Recorder interrompe
+   la sorgente e conserva quanto scritto prima dell'interruzione.
+- Si usa esclusivamente la normale cattura finestra di Windows, senza
+  cambiare la protezione del player. Le pagine segnalate come protette
+  sono di sola visione. Se viene rilevata protezione durante la cattura,
+  il Recorder inibisce la scrittura successiva e ferma la sorgente.
+- La selezione della finestra avviene mediante identità nativa e titolo
+  dedicato; se la finestra non è enumerata, compare un errore, senza
+  passare automaticamente ad altre finestre o schermi.
+- Il componente host WebView2 sarà ricompilato al primo accesso al
+  Media Finder: attendi il completamento. Il profilo utente è invariato.
+- I 14 gruppi di test automatici (inclusi test simulati della gestione
+  finestra, identità, interruzione, ripristino e revoca) verificano la
+  logica. La compilazione C# e il collaudo grafico/cattura sul Windows
+  reale non sono stati eseguiti in questo ambiente. Se la finestra
+  non compare o l'aggancio fallisce, invia il messaggio di errore.
+  Il puntatore resta soggetto al supporto effettivo del motore di cattura.
+
+NOVITÀ 0.8.0-alpha.4 — PUNTATORE E DIAGNOSTICA
+- La preferenza "Escludi puntatore del mouse" è attiva per default
+  sia per finestra sia per schermo. Quando il motore la supporta,
+  richiede cursor=never tramite le normali API di cattura e verifica
+  il valore effettivo della traccia. Se non è confermato, mostra un
+  avviso. Non modifica il cursore globale o l'accelerazione grafica.
+  ATTENZIONE: alcuni runtime Chromium non offrono o ignorano questa
+  opzione. In tal caso la cattura potrebbe ancora includere il
+  puntatore. Il Recorder conserva il motore già in uso; un backend
+  nativo Windows con esclusione del cursore è il passo successivo
+  se il runtime non supporta la preferenza.
+- Il registro locale (Apri diagnostica, nel Recorder o Impostazioni)
+  conserva eventi, data/ora, versione, dimensioni cattura, modalità,
+  stato puntatore, memoria e avanzamento della scrittura. Non include
+  fotogrammi, audio, titoli, indirizzi web, cookie o percorsi delle
+  registrazioni. I file JSONL vengono ruotati e limitati.
+- Al riavvio è segnalata una precedente sessione non chiusa.
+  In caso di crash del processo dell'interfaccia, Downlore tenta
+  la chiusura della scrittura mantenendo file .partial.webm e
+  sottocartelle .downlore-buffer-* e propone un riavvio.
+  Un'interruzione improvvisa può comunque rendere inutilizzabile
+  l'ultimo segmento o parte del file. Il crash non è ancora
+  riprodotto e non si può affermare che la causa sia risolta.
+- Se il problema ricompare, apri la cartella diagnostica e invia
+  il file JSONL della sessione interessata. I log restano locali.
+- Test: 12 gruppi automatici inclusi richiesta/riscontro puntatore,
+  log, privacy, rotazione, rilevamento sessione interrotta,
+  conservazione file parziale e regressioni. Il controllo fisico
+  del puntatore e il recupero su Windows devono essere collaudati.
+
+NOVITÀ 0.8.0-alpha.3 — RILEVAMENTO AREA VIDEO MIGLIORATO
+- Rileva area video ora analizza immagini fino a 640 pixel sul lato
+  maggiore, confronta più fotogrammi e cerca bordi rettilinei che
+  delimitino un rettangolo con proporzioni video plausibili. Non
+  usa più soltanto il movimento della zona centrale o un margine fisso.
+- Secondo passaggio di affinamento dei bordi alla risoluzione della
+  sorgente (fino a circa 4K), senza ingrandire arbitrariamente l'area.
+- Se ci sono più aree plausibili, il menu Aree candidate mostra
+  alternative con dimensioni e affidabilità stimata, non certificata.
+  Una sorgente statica, più player, un player molto scuro oppure
+  confini indistinguibili possono rendere il riconoscimento incerto.
+  Verifica sempre l'anteprima e scegli l'area corretta.
+- Regolazione precisa del ritaglio: apri il pannello sotto l'anteprima,
+  modifica X, Y, larghezza e altezza (in pixel della sorgente), quindi
+  premi Applica. Le coordinate X e Y sono al pixel; le dimensioni
+  d'uscita vengono rese pari per la codifica. È ancora disponibile
+  il rettangolo disegnabile e Intera finestra per annullarlo.
+- Test sintetici: finestre chiare e scure, movimento solo nel soggetto,
+  letterbox, annunci, video verticale, fullscreen e player multipli;
+  affinamento dei bordi a risoluzione superiore. I test su pagine
+  e acquisizione Windows reali devono essere effettuati sul PC.
+  Nessuna modifica ad accelerazione hardware o protezioni della sorgente.
+- Buffer, IN/OUT e downloader rimangono invariati nella sostanza.
+
+NOVITÀ 0.8.0-alpha.2 — RITAGLIO E BUFFER RETROATTIVO
+- Dopo Apri anteprima, premi Rileva area video. Vengono analizzati
+  per circa 3 secondi i pixel già acquisiti: l'area in movimento
+  più plausibile viene evidenziata. Non è un riconoscimento infallibile
+  del player: se il video è statico, se ci sono più player o se il
+  movimento interessa soltanto una parte, la proposta può essere
+  imperfetta. Ritaglio manuale permette di tracciare il rettangolo
+  trascinando sull'anteprima; Intera finestra annulla il ritaglio.
+  L'area selezionata prima di REC o Avvia buffer viene registrata
+  invece della finestra intera. Il ritaglio introduce lavoro di rendering
+  aggiuntivo; verifica fluidità e carico sul PC.
+- REC registra tutta la sessione. IN/OUT (I e O) sono marcatori
+  temporali, ora accompagnati da feedback e durata; dopo STOP,
+  Apri nel Clip Editor trasferisce l'intervallo. Non taglia da sé
+  il file completo.
+- Avvia buffer è alternativo a REC: dopo aver aperto l'anteprima e
+  confermato l'autorizzazione, scegli 5/15/30/60 minuti (default 15)
+  e avvialo. Viene mantenuto un buffer su disco a segmenti WebM,
+  senza ricodificare la cattura. Attendi che il primo segmento
+  sia completato: la durata dei segmenti dipende dai keyframe.
+- Torna indietro usando il cursore oppure i pulsanti +/-10 s.
+  Premi Play per rivedere il segmento, poi IN (I) e OUT (O)
+  per segnare due punti. Premi Salva estratto. L'esportazione MP4
+  comprende l'intervallo selezionato e prosegue mentre il buffer
+  registra. È prevista una ricodifica H.264/AAC per il taglio preciso.
+  Gli intervalli scaduti vengono segnalati: non si possono salvare
+  parti che non sono più nel buffer.
+- Il cursore si ferma all'ultimo segmento completato, alcuni secondi
+  prima del vivo. LIVE torna al segnale corrente. Durante il buffer,
+  l'anteprima retroattiva è silenziosa per evitare la ricattura del
+  proprio audio; dopo STOP puoi attivare Ascolta il buffer.
+- STOP mantiene gli ultimi segmenti per ulteriori estratti. Svuota buffer
+  elimina soltanto i temporanei; gli MP4 esportati restano nella
+  cartella di destinazione. Alla chiusura viene chiesta conferma
+  prima di eliminare un buffer non vuoto. In caso di interruzione
+  inattesa, controlla la sottocartella .downlore-buffer-*.
+  Limite temporale approssimato alla durata dei segmenti, più soglia
+  di circa 5 GiB per i segmenti chiusi; durante un'esportazione i
+  segmenti usati vengono conservati fino alla fine. Il buffer è su disco.
+- Nessun intervento sulle protezioni o sull'accelerazione del browser.
+  Funziona con sorgenti normalmente acquisite attraverso Windows.
+  Come nell'Alpha 1, il browser integrato non è catturabile direttamente
+  dopo il passaggio a Live Recorder: usa una finestra esterna.
+- Test: simulazione UI/IPC e ritaglio su immagini sintetiche;
+  prova reale FFmpeg con pattern video e tono audio sintetici,
+  segmentazione, eliminazione delle parti scadute e salvataggio
+  dell'estratto con buffer ancora attivo. Cattura/anteprima su Windows,
+  accuratezza I/O in produzione e fluidità del ritaglio da collaudare.
+
+NOVITÀ 0.8.0-alpha.1 — LIVE RECORDER
+- Nuova sezione Live Recorder nel menu. Apri una finestra di test
+  normalmente acquisibile, selezionala nella lista e premi Apri anteprima.
+  Puoi anche scegliere uno schermo. L'anteprima resa dall'API di
+  acquisizione è quella che verrà registrata; la riproduzione locale
+  è silenziosa per evitare feedback audio.
+- Acquisizione standard: non modifica il browser, l'accelerazione
+  hardware, le impostazioni grafiche o le protezioni della riproduzione.
+  La diagnosi di segnale nero non implica che ci sia un DRM.
+  Il prototipo acquisisce finestre esterne e schermi: il browser Finder
+  incorporato non è acquisibile direttamente cambiando pannello.
+- Audio di sistema opzionale (Windows): può includere altre applicazioni,
+  non è garantito che sia isolato alla singola finestra. Se manca la
+  traccia audio verrà indicato nell'interfaccia. Nessun microfono.
+- Indicatori: risoluzione e FPS di anteprima; frame persi del player
+  (non quelli dell'encoder), CPU aggregata dei processi Electron
+  (non dell'intero PC né necessariamente degli host esterni), picco audio
+  indicativo in dBFS, schermo prevalentemente nero persistente.
+  Una scena nera reale o un'anteprima ferma può generare un avviso.
+- Seleziona una destinazione, conferma l'autorizzazione e premi REC.
+  Formato WebM con VP8/VP9 e Opus se presenti; obiettivi 30 fps e
+  8 Mbit/s video, non parametri garantiti. La scrittura avviene a blocchi
+  direttamente su disco; su STOP il motore FFmpeg, se presente, rimultiplexa
+  il file senza ricodificarlo per aggiungere durata e indice.
+  In caso di errore il file .partial.webm è conservato per il recupero.
+- Mentre registri puoi premere I/O o i pulsanti IN/OUT per memorizzare
+  due tempi. Dopo STOP, Apri nel Clip Editor carica il file e trasferisce
+  tali marcatori. Il tempo dei marcatori è stimato dal cronometro della
+  registrazione e può richiedere regolazione nell'editor.
+- La registrazione può proseguire cambiando pannello. Un'anteprima senza
+  registrazione viene chiusa quando si lascia la sezione. Se tenti di
+  chiudere l'app durante la registrazione, torna al Recorder e premi STOP.
+- Questa era la prima alpha e non conteneva buffer circolare, ritaglio di
+  una regione, cattura diretta del browser integrato, esportazione
+  simultanea alla registrazione o pianificazione. Erano passi successivi.
+- Collaudo: npm test include simulazioni del flusso Recorder e delle
+  scritture; un WebM di test sintetico è stato rimultiplexato realmente.
+  Il desktop capture, MediaRecorder, audio loopback e interfaccia
+  Electron non sono stati eseguiti su Windows nell'ambiente di sviluppo.
+  Verifica su Windows prima di usarlo in produzione.
+
+NOVITÀ 0.7.5 — BROWSER UNICO WEBVIEW2 (SPERIMENTALE)
+- Su Windows x64 il Media Finder utilizza WebView2 come motore predefinito.
+  Inserisci il link nella normale barra degli indirizzi e premi Vai.
+  Il nuovo host tenta di integrarsi nel riquadro di Downlore: se Windows
+  rifiuta l'aggancio, usa una finestra affiancata dello STESSO browser.
+  Non occorre passare da un browser Electron a un browser di visione.
+- Primo accesso: serve .NET 10 SDK x64 per compilare il componente, e
+  Microsoft Edge WebView2 Runtime. La compilazione viene riutilizzata
+  agli accessi successivi. Non include binari Windows precompilati.
+- Usa il profilo persistente del test WebView2:
+  %LOCALAPPDATA%\Downlore-WebView2-Test\Profile. Chiudi il test prima
+  dell'avvio; il precedente profilo Electron rimane distinto, non viene
+  migrato. I login possono scadere per decisione dei singoli siti.
+  Cancella dati browser si riferisce al profilo attualmente in uso.
+- Osserva solo metadati passivi delle risposte di possibili media chiari.
+  Non trasferisce cookie, autorizzazioni, corpi delle risposte o licenze.
+  Le risorse non accessibili direttamente possono non essere utilizzabili.
+  Le verifiche dei manifest restano obbligatorie prima dell'acquisizione.
+- Mediaset Infinity e le pagine rilevate come protette sono di sola
+  riproduzione: nessuna acquisizione o estrazione di fotogrammi.
+- In caso di difficoltà usa Apri nel browser per la visione normale.
+  Per isolare un problema del nuovo motore, da PowerShell:
+    $env:DOWNLORE_BROWSER="electron"
+    npm start
+  Il comando riattiva il precedente motore Chromium. Per ritornare:
+    Remove-Item Env:DOWNLORE_BROWSER
+  Non apre due motori contemporaneamente nel Media Finder.
+- npm run build include il componente WebView2 self-contained nel
+  portable Windows. Serve comunque il runtime WebView2 Evergreen.
+- Collaudo: npm test include il protocollo simulato del nuovo host.
+  La compilazione C# e l'aggancio nativo NON sono stati eseguiti qui:
+  serve la verifica reale su Windows. Alcuni siti con popup di login
+  possono richiedere adattamenti. Conserva la versione 0.7.4.
+- ROADMAP.md descrive i passi successivi.
+
+NOVITÀ 0.7.3
+- Il browser integrato utilizza un profilo persistente e isolato
+  (cookie e dati dei siti). È necessario rifare il primo login dopo
+  l'aggiornamento: il vecchio profilo era temporaneo. I siti possono
+  comunque far scadere la sessione. "Cancella dati browser" elimina,
+  dopo conferma, il profilo dei siti del browser integrato.
+- Barra di progresso dell'anteprima: ricerca formati, scaricamento
+  della traccia corrente, eventuale unione, conversione e completamento.
+  Tempo residuo stimato quando il motore fornisce i dati; fase
+  indeterminata se non disponibili. La stima si riferisce alla fase
+  corrente, non necessariamente a tutto il lavoro.
+- Le varianti dichiarate nel medesimo master sono ordinate prima per
+  risoluzione e poi per bitrate; la migliore viene evidenziata.
+  La sorgente master viene preferita per acquisizione ed esportazione;
+  gli eventuali limiti di qualità scelti manualmente restano rispettati.
+  Il proxy continua a privilegiare una sorgente leggera.
+- Foto e metadati automatici indipendenti dalla conferma per il
+  download. L'analisi dei flussi chiari pubblicamente accessibili
+  non trasferisce i cookie o le credenziali del browser. Il flag
+  dell'autorizzazione resta per coda e Clip Editor.
+- Il browser non rifiuta più preventivamente la normale richiesta di
+  riproduzione DRM (EME). Quando la rileva, blocca analisi, fotogrammi
+  e acquisizione di quella pagina. Electron e il servizio possono
+  comunque non supportare la riproduzione protetta. "Apri nel browser"
+  apre il sito originale nel browser predefinito per la normale visione.
+  Nessun CDM aggiuntivo, aggiramento, esportazione delle chiavi o cattura
+  protetta viene implementato.
+
+NOVITÀ 0.7.2
+- Clip Editor: ricerca anteprima con fallback per flussi senza altezza
+  dichiarata e per sorgenti disponibili solo sopra 480p. L'anteprima locale
+  viene ridimensionata a massimo 480p; la sorgente trasferita può essere più
+  pesante. Il download finale resta indipendente. Se la sorgente è scaduta
+  o non accessibile, usa il link della pagina. DRM non supportato.
+- Media Finder: analisi automatica (dalla 0.7.3 anche senza la conferma di autorizzazione)
+  del link della pagina e dei media rilevati, a piccoli gruppi, con
+  estrazione automatica di fotogrammi quando compatibili e verificabili.
+  Il campione è a circa il 12% della durata, al massimo a 30 secondi.
+  Disattivabile con "Foto e metadati automatici".
+- La durata e la dimensione stimate del programma (quando disponibili)
+  sono mostrate nel riquadro della pagina, separate dai dati di ogni
+  risorsa. Una playlist leggibile può fornire metadati anche se altre
+  varianti non sono accessibili; la verifica completa resta necessaria
+  per usare direttamente il manifest. Una finestra live non è presentata
+  come durata totale. Non vengono importati cookie o credenziali.
+- I preroll probabili riconosciuti da indizi negli URL sono nascosti
+  nell'elenco; usa "Pubblicità" per mostrarli. I video brevi sono etichettati,
+  ma non nascosti automaticamente: potrebbero essere contenuto utile.
+  Non viene modificata la pubblicità nella pagina. I titoli delle risorse
+  non sono copiati indiscriminatamente dal titolo della pagina.
+- Pulsante ⤓ accanto a ogni elemento in coda: scarica/converte soltanto
+  quel lavoro; il resto rimane in attesa. Il rapporto riguarda il lavoro
+  selezionato. Il pulsante Avvia continua a elaborare tutto il batch.
+- Test automatici: npm test. Le fixture sono simulate; test su Windows e
+  con il sito reale da effettuare.
+
+NOVITÀ 0.7.1
+- Correzione del playhead nell'editor: trascinamento indipendente dagli
+  aggiornamenti del player e supporto HTTP byte-range per le anteprime locali.
+- Qualità di esportazione separata dal proxy a 480p; priorità alla risoluzione,
+  scelta qualità per ciascun estratto e verifica dimensioni nel rapporto.
+- Media Finder: passa il mouse su una scheda per evidenziare il player.
+  In caso di un solo player visibile senza corrispondenza URL, l'associazione
+  viene indicata come possibile, non certa. Con più player non identificabili
+  non viene mostrato alcun contorno. Non tutti i player/iframe sono accessibili.
+- Analizza media: durata, risoluzione, peso (stimato per gli stream),
+  raggruppamento master HLS/varianti e titolo della pagina come contesto.
+  Analizza fino a 12 risorse per volta; ripeti se necessario.
+  Fotogramma: estrae una singola immagine quando il media è accessibile
+  e compatibile. Le richieste sono limitate nel tempo; non importa cookie
+  o credenziali e non supporta DRM. I dati non disponibili restano sconosciuti.
+  Se viene individuato il manifest master, il download usa quello; altrimenti
+  non è garantita una qualità superiore alla variante rilevata.
+- Test automatici: npm test. Test simulati di UI, Finder, manifest e byte-range;
+  il test manuale su Windows con siti live resta necessario.
+
+MEDIA FINDER
+1. Apri Media Finder dalla sidebar e inserisci l'indirizzo di una pagina.
+2. Avvia il video nel browser integrato. Le risorse rilevate compaiono a destra.
+3. Conferma l'autorizzazione. Puoi inviare la pagina o una risorsa alla coda
+   (Coda) oppure al Clip Editor (Editor) per selezionare un intervallo.
+4. Si consiglia il link della pagina quando disponibile: yt-dlp può individuare
+   meglio il flusso completo e aggiornare URL temporanei.
+5. Le risorse vengono deduplicate e la lista si azzera al cambio di pagina.
+   I tasti del browser consentono indietro/avanti, ricarica e arresto.
+I media vengono rilevati osservando URL e tipo dichiarato nelle risposte del
+browser, non scaricando nuovamente tutti i video. Il rilevamento è euristico:
+può non vedere risorse blob/MSE, flussi segmentati, audio/video separati o
+player non standard, e può rilevare risorse che non sono filmati completi.
+Una risorsa MP4/WebM rilevata non è necessariamente decodificabile.
+HLS/DASH: prima di inviare direttamente un manifest viene cercata la
+presenza di cifratura (anche nelle varianti HLS sullo stesso origin) senza
+cookie, autorizzazioni o richieste di chiavi. Se la verifica fallisce, il
+manifest non viene inviato; si può provare il normale link della pagina per
+materiale non protetto. Redirect cross-origin, playlist con variabili e
+varianti cross-origin non sono verificati da questa alpha. Non si garantisce
+che un manifest verificato non cambi in seguito. Nessun sistema di
+decrittazione, aggiramento DRM o importazione di credenziali è implementato.
+Il browser usa una sessione persistente separata, sandbox, senza Node o
+preload dell'app, permessi non necessari negati (la normale richiesta EME
+è ammessa solo per la riproduzione), navigazione web e popup bloccati. Gli URL
+delle risorse scelte possono scadere; non sono trasferiti i cookie del browser.
+I download nativi del browser sono disabilitati: usa la coda Downlore.
+Il browser nascosto quando cambi modulo viene silenziato, ma la pagina può
+rimanere caricata. Non usare il Media Finder per dati riservati o servizi
+per i quali non sei autorizzato a scaricare.
+
+CLIP EDITOR
+- Apri un URL o un file locale, imposta IN e OUT, aggiungi uno o più estratti.
+- Quando disponibile usa il flusso diretto compatibile. Altrimenti puoi
+  richiedere un'anteprima temporanea dell'intero video a massimo 480p.
+- Zoom 1× fino a 64× (dipende dalla durata), Adatta, scorrimento temporale,
+  scala e timecode IN/OUT e playhead modificabili. Formato HH:MM:SS.mmm,
+  MM:SS.mmm o secondi decimali.
+- I/O = punti, J/K/L = indietro/pausa/avanti, ripetizioni J/L: 1×/2×/4×/8×,
+  Spazio play/pausa, frecce fotogramma precedente/successivo stimato.
+  L'inverso è approssimato mediante seek, senza riproduzione audio inversa.
+- L'esportazione online richiede l'intervallo tramite --download-sections;
+  il sito può imporre il trasferimento di porzioni ulteriori. Precisione e
+  seeking dipendono da codec e protocollo. Le dirette senza durata non
+  sono supportate dall'editor. La qualità d'uscita è indipendente dall'anteprima.
+  Il sorgente locale non viene alterato.
+- I preset dell'editor e tutte le funzioni del downloader restano disponibili.
+
+DOWNLOADER / ARCHIVIO
+- Multisito, coda batch, preset, doppio progresso, aggiornamento yt-dlp.
+- I completati vengono archiviati automaticamente, gli errori restano in
+  coda, rimozione annullabile. Ricerca e paginazione nell'archivio.
+- Apri cartella accanto alla destinazione, nei rapporti nuovi e sulle singole
+  voci archiviate. I rapporti antecedenti alla 0.6.1 non conservano la cartella.
+- La prima migrazione dalla 0.5 genera settings.json.pre-0.6.bak.
+- FFmpeg/Deno vengono installati al primo avvio, ma non aggiornati
+  automaticamente; l'app Electron richiede aggiornamento del pacchetto.
+- Progressione globale stimata, non equivalente al tempo residuo effettivo.
+
+TEST
+  npm test
+Sono inclusi test simulati della UI, migrazione, batch, editor e Media Finder,
+classificazione risorse, verifica manifest, integrazione IPC e ciclo vita
+del browser. Sintassi JS e ID HTML verificati.
+Non sono stati eseguiti Electron, download reali o browser su Windows in questo
+ambiente; si tratta di una release alpha. La build portable non è collaudata.
+Prossimi sviluppi: consultare ROADMAP.md.
