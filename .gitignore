@@ -4,6 +4,7 @@ viewer-dist/
 viewer/bin/
 viewer/obj/
 *.log
+!tests/fixtures/*.log
 .DS_Store
 Thumbs.db
 # Signing material never belongs here

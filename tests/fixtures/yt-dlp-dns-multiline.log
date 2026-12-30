@@ -1,0 +1,6 @@
+[download]   7.2% of  817.18MiB at  Unknown B/s ETA Unknown
+[download]   7.7% of  817.18MiB at    7.69MiB/s ETA 01:38
+ERROR: 
+[download] Got error: HTTPSConnection(host='cdn.example.test', port=443): Failed to resolve 'cdn.example.test' ([Errno 11001] getaddrinfo failed). Giving up after 1 retries
+ERROR: 
+[download] Got error: HTTPSConnection(host='cdn.example.test', port=443): Failed to resolve 'cdn.example.test' ([Errno 11001] getaddrinfo failed). Giving up after 1 retries
