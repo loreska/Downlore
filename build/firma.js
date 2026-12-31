@@ -4,6 +4,7 @@
 // Con più certificati: $env:DOWNLORE_CERT="impronta" prima del comando.
 const path = require('node:path'),
   fs = require('node:fs'),
+  os = require('node:os'),
   { execFileSync } = require('node:child_process');
 const root = path.join(__dirname, '..'),
   CODE_SIGNING = '1.3.6.1.5.5.7.3.3';
@@ -54,10 +55,48 @@ function choose(list, wanted = '', now = Date.now()) {
     );
   return options[0];
 }
+// The certificate stays in Windows also when SimplySign is disconnected: only a
+// real signature, on a scrap file, tells whether the key can be used.
+function tryKey(cert) {
+  const scrap = path.join(os.tmpdir(), 'downlore-firma-' + process.pid + '.ps1');
+  fs.writeFileSync(scrap, '1\r\n');
+  let status = '';
+  try {
+    status = powershell(
+      "$c=Get-Item 'Cert:\\CurrentUser\\My\\" +
+        clean(cert.thumbprint) +
+        "'; $f='" +
+        scrap.replace(/'/g, "''") +
+        "'; try { $null=Set-AuthenticodeSignature -LiteralPath $f -Certificate $c -HashAlgorithm SHA256 -ErrorAction Stop } catch {}; [string](Get-AuthenticodeSignature -LiteralPath $f).Status"
+    );
+  } finally {
+    fs.rmSync(scrap, { force: true });
+  }
+  if (!status || status === 'NotSigned')
+    throw Error(
+      'SimplySign non è connesso: il certificato c’è, ma la chiave non risponde. Apri SimplySign Desktop, connettiti con il codice dell’app sul telefono e riprova.'
+    );
+}
+// The antivirus reads the files just created and holds them for a moment.
+const held = e => /EBUSY|EPERM|EACCES/.test(String(e?.code) + String(e?.message || e));
+async function insist(action, { times = 4, wait = 8000, say = console.log } = {}) {
+  for (let i = 1; ; i++)
+    try {
+      return await action();
+    } catch (e) {
+      if (i >= times || !held(e)) throw e;
+      say(
+        'Un file è occupato da un altro programma, di solito l’antivirus. Riprovo tra poco (' + i + ' di ' + (times - 1) + ')…'
+      );
+      await new Promise(resolve => setTimeout(resolve, wait));
+    }
+}
 async function main() {
   if (process.platform !== 'win32') throw Error('La firma funziona solo su Windows.');
   const cert = choose(installed(), process.env.DOWNLORE_CERT);
   console.log('Certificato: ' + cert.name + ', scade il ' + cert.to.slice(0, 10));
+  tryKey(cert);
+  console.log('Chiave di firma pronta.');
   if (process.argv.includes('--controlla')) return;
   const { build, Platform } = require('electron-builder'),
     config = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).build;
@@ -65,7 +104,14 @@ async function main() {
   // Without a signature there must be no file that looks ready.
   config.forceCodeSigning = true;
   const files = (
-    await build({ projectDir: root, targets: Platform.WINDOWS.createTarget('portable'), config, publish: 'never' })
+    await insist(() =>
+      build({
+        projectDir: root,
+        targets: Platform.WINDOWS.createTarget('portable'),
+        config: structuredClone(config),
+        publish: 'never'
+      })
+    )
   ).filter(f => /\.exe$/i.test(f));
   if (!files.length) throw Error('Nessun EXE creato.');
   for (const file of files) {
@@ -85,7 +131,7 @@ async function main() {
     console.log('Firmato e verificato: ' + file);
   }
 }
-module.exports = { choose };
+module.exports = { choose, insist };
 if (require.main === module)
   main().catch(e => {
     console.error('\n' + (e.message || e));
