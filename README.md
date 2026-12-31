@@ -54,7 +54,8 @@ Downlore has no accounts, advertising or statistics. Queue, settings and log sta
 in `%APPDATA%\lore-download`. The log contains no frames, web addresses or
 credentials. The program connects to the sites you open, to the sources of the
 engines to update them and, when the network drops, to Google and Cloudflare test
-addresses to know when it is back. No video link is sent to them.
+addresses to know when it is back. No video link is sent to them. Once a day it asks
+GitHub which version of Downlore is the latest; you can turn this off in Settings.
 
 ## Build from source
 

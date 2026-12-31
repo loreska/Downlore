@@ -94,3 +94,19 @@
   display: block;
   image-rendering: pixelated;
 }
+/* A new version of Downlore. */
+.app-update {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--raised);
+}
+.app-update[hidden] {
+  display: none;
+}
+.app-update > span {
+  flex: 1 1 220px;
+}

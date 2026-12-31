@@ -530,6 +530,16 @@ else
     win.removeMenu?.();
     win.setMenuBarVisibility?.(false);
     mainHandler('language', (_, wanted) => (wanted === undefined ? language.read(root) : language.write(root, wanted)));
+    const appUpdate = require('./app-update').createAppUpdate({
+      root,
+      version: app.getVersion?.() || '0.0.0',
+      fetch: (url, options) => require('electron').net.fetch(url, options),
+      open: url => require('electron').shell.openExternal(url)
+    });
+    mainHandler('appUpdate', (_, action, value) => {
+      if (!['info', 'check', 'auto', 'ignore', 'open'].includes(action)) throw Error('Invalid action');
+      return appUpdate[action](value === true);
+    });
     ipcMain.handle('disclaimer:show', async e => {
       if (
         e.sender.id !== win.webContents.id ||

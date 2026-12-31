@@ -28,6 +28,9 @@ una volta, per avere i testi nelle due lingue.
 - Motore di cattura "Automatico": Windows se il puntatore va nascosto, Chromium
   se si mostra. Se Windows non risponde entro 5 secondi passa a Chromium e lo
   dice. Chromium disegna sempre il puntatore e non ha un modo per escluderlo.
+- Avviso quando esce una nuova versione (app-update.js): legge da GitHub solo
+  il numero dell'ultima release pubblicata. Bozze e versioni di prova non
+  contano. L'etichetta della release deve essere v e il numero, es. v0.9.1.
 - Easter egg: "99%". Regole in arcade-core.js (senza grafica, con i suoi test),
   schermo e suoni in arcade.js. I due file si caricano solo quando qualcuno lo
   trova. Non si apre durante download e registrazioni.

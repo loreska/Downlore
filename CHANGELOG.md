@@ -11,4 +11,5 @@ First public version.
 - Recorder: MP4 output at a constant rate, video area found automatically, rolling
   buffer, scheduled recording.
 - Pages with DRM are recognised and clearly marked: playback only.
+- Tells you when a new version of Downlore is out.
 - Engines are updated in the background, on a copy, with a way back.

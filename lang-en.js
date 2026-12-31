@@ -1414,6 +1414,18 @@ const LANG_EN = {
   'Con Chromium il puntatore resta visibile: per nasconderlo scegli Automatico.':
     'With Chromium the pointer stays visible: to hide it choose Automatic.',
   'Anteprima attiva con Chromium: il puntatore del mouse sarà visibile.':
-    'Preview active with Chromium: the mouse pointer will be visible.'
+    'Preview active with Chromium: the mouse pointer will be visible.',
+  'È disponibile Downlore {0}. Tu hai la {1}.': 'Downlore {0} is available. You have {1}.',
+  'Versione installata: {0}.': 'Installed version: {0}.',
+  'Controllo in corso…': 'Checking…',
+  'Hai già l’ultima versione: {0}.': 'You already have the latest version: {0}.',
+  'Controllo non riuscito. Verifica la connessione e riprova.': 'Check failed. Check the connection and try again.',
+  'Novità e download': 'What’s new and download',
+  'Ignora questa versione': 'Ignore this version',
+  'Aggiornamenti di Downlore': 'Downlore updates',
+  'Avvisa quando esce una nuova versione': 'Tell me when a new version is out',
+  'Chiede a GitHub solo qual è l’ultima versione, una volta al giorno. Non scarica e non installa nulla.':
+    'It only asks GitHub which version is the latest, once a day. It does not download or install anything.',
+  'Controlla ora': 'Check now'
 };
 if (typeof module === 'object' && module.exports) module.exports = LANG_EN;

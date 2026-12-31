@@ -33,6 +33,7 @@ contextBridge.exposeInMainWorld('api', {
   engine: fn => ipcRenderer.on('engine', (_, s) => fn(s)),
   finderAddress: editing => ipcRenderer.invoke('finder:address', editing),
   language: wanted => ipcRenderer.invoke('language', wanted),
+  appUpdate: (action, value) => ipcRenderer.invoke('appUpdate', action, value),
   showDisclaimer: () => ipcRenderer.invoke('disclaimer:show'),
   finderRenderingStatus: () => ipcRenderer.invoke('finder:rendering-status'),
   finderRenderingSet: m => ipcRenderer.invoke('finder:rendering-set', m),

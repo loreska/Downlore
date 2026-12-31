@@ -114,6 +114,7 @@ const FILES = new Set([
   'youtube-page.js',
   'i18n.js',
   'lang-en.js',
+  'app-update.js',
   'finder-main.js',
   'finder-ui.js',
   'native-finder.js',

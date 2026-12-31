@@ -56,6 +56,8 @@ restano in `%APPDATA%\lore-download`. Il registro non contiene fotogrammi,
 indirizzi web o credenziali. Il programma si collega ai siti che apri, alle fonti
 dei motori per aggiornarli e, se cade la rete, agli indirizzi di prova di Google e
 Cloudflare per sapere quando torna. A questi non viene inviato nessun link dei video.
+Una volta al giorno chiede a GitHub qual è l'ultima versione di Downlore: si può
+disattivare nelle Impostazioni.
 
 ## Compilare dai sorgenti
 
