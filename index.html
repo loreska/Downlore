@@ -14,6 +14,7 @@
 <symbol id="i-find" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5.5"/><path d="M12.2 12.2 16 16M7 6l3 2-3 2z"/></symbol>
 <symbol id="i-clip" viewBox="0 0 18 18"><circle cx="4.5" cy="4.5" r="2.3"/><circle cx="4.5" cy="13.5" r="2.3"/><path d="M6.5 5.8 16 13M6.5 12.2 16 5"/></symbol>
 <symbol id="i-rec" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><circle cx="9" cy="9" r="2.6" fill="currentColor"/></symbol>
+<symbol id="i-heart" viewBox="0 0 18 18"><path d="M9 15.2S2.2 11.2 2.2 6.7A3.6 3.6 0 0 1 9 5.2a3.6 3.6 0 0 1 6.8 1.5C15.8 11.2 9 15.2 9 15.2z"/></symbol>
 <symbol id="i-box" viewBox="0 0 18 18"><path d="M2 3h14v4H2zM3.5 7v8.5h11V7M7 10.5h4"/></symbol>
 <symbol id="i-set" viewBox="0 0 18 18"><path d="M2 5h8M14 5h2M2 13h2M8 13h8"/><circle cx="12" cy="5" r="2"/><circle cx="6" cy="13" r="2"/></symbol>
 <symbol id="i-folder" viewBox="0 0 18 18"><path d="M2 4.5V14h14V6H8.5L7 4.5z"/></symbol>
@@ -32,7 +33,7 @@
 <button data-page="archive"><svg class="icon"><use href="#i-box"/></svg><span>Archivio</span><span id="archiveCount" class="count">0</span></button>
 <button data-page="settings"><svg class="icon"><use href="#i-set"/></svg><span>Impostazioni</span></button>
 </nav>
-<div class="sidebarfoot"><span class="engineDot wait" id="engineDot"></span><span id="engine">Ripristino coda…</span><small>by Lorelive, <span>0.9.0</span></small></div>
+<div class="sidebarfoot"><span class="engineDot wait" id="engineDot"></span><span id="engine">Ripristino coda…</span><small>by Lorelive, <span>0.9.1</span></small><button id="supportFoot" class="quiet support-foot" title="Dona su Ko-fi"><svg class="icon"><use href="#i-heart"/></svg><span>Sostieni Downlore</span></button></div>
 </aside>
 
 <main>
@@ -231,6 +232,7 @@
 <section><h2>Diagnostica</h2><div><small class="muted" id="diagInfo">Registro locale: nessun fotogramma, indirizzo web o credenziale viene registrato.</small><div class="inline"><button id="diagOpen">Apri cartella diagnostica</button></div></div></section>
 <section><h2>Aggiornamenti di Downlore</h2><div><label class="check"><input type="checkbox" id="appUpdateAuto" checked> Avvisa quando esce una nuova versione</label><small class="muted">Chiede a GitHub solo qual è l’ultima versione, una volta al giorno. Non scarica e non installa nulla.</small><div class="inline"><button id="appUpdateCheck">Controlla ora</button><small class="muted" id="appUpdateStatus" role="status"></small></div></div></section>
 <section><h2>Lingua</h2><div><label class="setrow">Lingua dell’interfaccia<select id="language"><option value="auto">Automatica: segue Windows</option><option value="it">Italiano</option><option value="en">English</option></select></label><small class="muted" id="languageNote" role="status" hidden>La nuova lingua si applica al prossimo avvio di Downlore.</small></div></section>
+<section><h2>Sostieni Downlore</h2><div><small class="muted">Downlore è gratuito e senza pubblicità. Se ti è utile, puoi fare una donazione su Ko-fi a Lorenzo Mosna, che ne ha avuto l’idea. Non sblocca funzioni: il programma è già completo.</small><div class="inline"><button id="support">Dona su Ko-fi</button></div></div></section>
 <section><h2>Informazioni</h2><div><div class="inline"><button id="openGuide">Guida introduttiva</button><button id="reviewDisclaimer">Disclaimer e utilizzo responsabile</button></div></div></section>
 </div></div>
 

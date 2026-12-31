@@ -540,6 +540,7 @@ else
       if (!['info', 'check', 'auto', 'ignore', 'open'].includes(action)) throw Error('Invalid action');
       return appUpdate[action](value === true);
     });
+    mainHandler('support', () => require('electron').shell.openExternal('https://ko-fi.com/loreska'));
     ipcMain.handle('disclaimer:show', async e => {
       if (
         e.sender.id !== win.webContents.id ||

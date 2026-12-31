@@ -32,6 +32,9 @@
       at('appUpdateCheck').disabled = false;
     }
   };
+  // The page for donations, always the same address.
+  for (const id of ['support', 'supportFoot'])
+    at(id).onclick = () => api.support().catch(e => (at('status').textContent = e.message));
   run('info')
     .then(current)
     .catch(() => {});

@@ -1426,6 +1426,10 @@ const LANG_EN = {
   'Avvisa quando esce una nuova versione': 'Tell me when a new version is out',
   'Chiede a GitHub solo qual è l’ultima versione, una volta al giorno. Non scarica e non installa nulla.':
     'It only asks GitHub which version is the latest, once a day. It does not download or install anything.',
-  'Controlla ora': 'Check now'
+  'Controlla ora': 'Check now',
+  'Sostieni Downlore': 'Support Downlore',
+  'Dona su Ko-fi': 'Donate on Ko-fi',
+  'Downlore è gratuito e senza pubblicità. Se ti è utile, puoi fare una donazione su Ko-fi a Lorenzo Mosna, che ne ha avuto l’idea. Non sblocca funzioni: il programma è già completo.':
+    'Downlore is free and has no advertising. If it is useful to you, you can make a donation on Ko-fi to Lorenzo Mosna, who had the idea for it. It does not unlock features: the program is already complete.'
 };
 if (typeof module === 'object' && module.exports) module.exports = LANG_EN;

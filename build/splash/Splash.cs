@@ -19,7 +19,7 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("Downlore")]
 [assembly: AssemblyCompany("Fabrizia Malgieri (Lorelive)")]
 [assembly: AssemblyCopyright("Copyright \u00a9 2026 Fabrizia Malgieri")]
-[assembly: AssemblyVersion("0.9.0.0")]
+[assembly: AssemblyVersion("0.9.1.0")]
 
 internal static class Program
 {

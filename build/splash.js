@@ -2,7 +2,8 @@
 // The animated window of the portable EXE. electron-builder can only show a
 // still picture while the EXE unpacks itself, so:
 // 1. a small program is compiled with the C# compiler that is part of Windows;
-// 2. the portable template of electron-builder starts it before unpacking.
+// 2. the section of the portable template of electron-builder is replaced with
+//    build/portable.nsi, which starts it and keeps the unpacked files.
 const fs = require('node:fs'),
   path = require('node:path'),
   { execFileSync } = require('node:child_process');
@@ -10,7 +11,7 @@ const root = path.join(__dirname, '..'),
   source = path.join(__dirname, 'splash'),
   dist = path.join(root, 'splash-dist'),
   NAME = 'Downlore.Splash.exe',
-  MARK = '; Downlore: animated window';
+  MARK = '; Downlore: what the portable EXE does.';
 function compiler() {
   const windows = process.env.SystemRoot || 'C:\\Windows';
   return process.platform === 'win32'
@@ -52,28 +53,38 @@ function compile() {
   return out;
 }
 // The copy inside win-unpacked is used because by then it has been signed.
-function patched(template, exe) {
-  const clean = template.replace(new RegExp('\\n  ' + MARK + '[\\s\\S]*?' + MARK + ' end\\n'), '\n');
-  const at = '\nSection\n';
-  if (clean.split(at).length !== 2 || !clean.includes('SetSilent silent') || !clean.includes('extractEmbeddedAppPackage'))
+function patched(template, base, join = path.join) {
+  const parts = /^([\s\S]*?\n)Section\n([\s\S]*?)SectionEnd\n/.exec(template),
+    old = parts?.[2] || '';
+  if (
+    !parts ||
+    !parts[1].includes('SetSilent silent') ||
+    !(old.includes(MARK) || (old.includes('extractEmbeddedAppPackage') && old.includes('ExecWait')))
+  )
     throw Error('Il modello portable di electron-builder è cambiato: rivedi build/splash.js.');
-  return clean.replace(
-    at,
-    () => `${at}  ${MARK}
-  InitPluginsDir
-  SetOutPath $PLUGINSDIR
-  File "/oname=${NAME}" "${exe.replace(/\$/g, '$$$$')}"
-  System::Call 'kernel32::GetCurrentProcessId() i .r9'
-  Exec '"$PLUGINSDIR\\${NAME}" $9'
-  ${MARK} end
-`
+  const unpacked = join(base, 'dist', 'win-unpacked'),
+    values = {
+      SPLASH_NAME: NAME,
+      SPLASH: join(unpacked, 'resources', 'splash', NAME).replace(/\$/g, '$$$$'),
+      MEASURE: join(base, 'build', 'measure.js'),
+      UNPACKED: unpacked,
+      MEASURED: join(base, 'splash-dist', 'measured.nsh')
+    };
+  const include = '!include "FileFunc.nsh"\n';
+  return (
+    (parts[1].includes(include) ? '' : include) +
+    parts[1] +
+    fs
+      .readFileSync(path.join(__dirname, 'portable.nsi'), 'utf8')
+      .replace(/\r\n/g, '\n')
+      .replace(/@([A-Z_]+)@/g, (_, k) => values[k])
   );
 }
 function main() {
   compile();
   const template = path.join(path.dirname(require.resolve('app-builder-lib/package.json')), 'templates', 'nsis', 'portable.nsi');
   const text = fs.readFileSync(template, 'utf8').replace(/\r\n/g, '\n');
-  fs.writeFileSync(template, patched(text, path.join(root, 'dist', 'win-unpacked', 'resources', 'splash', NAME)), 'utf8');
+  fs.writeFileSync(template, patched(text, root), 'utf8');
   console.log('Schermata animata pronta: ' + NAME);
 }
 module.exports = { patched, compile };

@@ -4,6 +4,11 @@ L'ordine delle Alpha è cambiato rispetto al documento di sviluppo 0.9: la
 nuova interfaccia precede il multi-clip, per non disegnare due volte la lista
 degli intervalli.
 
+## 0.9.1 — Avvio rapido
+- L'EXE conserva i file scompattati tra un avvio e l'altro (build/portable.nsi).
+- Solo italiano e inglese tra le lingue di Electron.
+- Donazioni su Ko-fi.
+
 ## 0.9.0 — Prima versione pubblica
 - Nessuna funzione nuova rispetto alla beta 9.
 

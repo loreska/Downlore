@@ -38,6 +38,16 @@ publisher in the warning is the one named on the Releases page before going on.
 The interface is in Italian when Windows is in Italian, in English otherwise. You
 can choose the language in Settings.
 
+Later starts are quicker, because the unpacked program (about 430 MB) stays in
+`%LOCALAPPDATA%\Downlore`. The copy of the previous version is removed by itself.
+To remove Downlore, delete the EXE, that folder and `%APPDATA%\lore-download`.
+
+## Support
+
+Downlore is free and has no advertising. If it is useful to you, you can
+[donate on Ko-fi](https://ko-fi.com/loreska) to Lorenzo Mosna, who had the idea for
+it. Donations do not unlock anything: the program is already complete.
+
 ## Responsible use
 
 Use Downlore only for content you are allowed to download or record: your own,

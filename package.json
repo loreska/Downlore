@@ -1,6 +1,6 @@
 {
   "name": "lore-download",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
   "description": "Download, clip, convert and record video on Windows",
   "author": "Fabrizia Malgieri (Lorelive)",
@@ -24,6 +24,7 @@
   "build": {
     "appId": "org.lorelive.downloader",
     "productName": "Downlore",
+    "electronLanguages": ["it", "en-US"],
     "copyright": "Copyright © 2026 Fabrizia Malgieri",
     "publish": null,
     "win": {
@@ -55,7 +56,8 @@
       "!.prettierrc.json",
       "!docs/**",
       "!README*.md",
-      "!CHANGELOG.md"
+      "!CHANGELOG.md",
+      "!.github/**"
     ],
     "extraResources": [
       {

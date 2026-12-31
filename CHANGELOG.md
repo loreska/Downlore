@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.1
+
+- Quicker start: the EXE unpacks itself only the first time, then keeps the files in
+  `%LOCALAPPDATA%\Downlore` and removes those of the previous version.
+- The first start is lighter too: files are no longer written twice, and the package
+  contains only the languages in use.
+- A link to support Downlore on Ko-fi, in Settings and in the side bar.
+
 ## 0.9.0
 
 First public version.

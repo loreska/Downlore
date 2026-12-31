@@ -39,6 +39,17 @@ Releases.
 L'interfaccia è in italiano se Windows è in italiano, in inglese negli altri casi.
 La lingua si può scegliere in Impostazioni.
 
+Gli avvii successivi sono più rapidi, perché il programma scompattato (circa 430 MB)
+resta in `%LOCALAPPDATA%\Downlore`. La copia della versione precedente si elimina da
+sola. Per rimuovere Downlore cancella l'EXE, quella cartella e
+`%APPDATA%\lore-download`.
+
+## Sostieni il progetto
+
+Downlore è gratuito e senza pubblicità. Se ti è utile, puoi
+[donare su Ko-fi](https://ko-fi.com/loreska) a Lorenzo Mosna, che ne ha avuto l'idea.
+Le donazioni non sbloccano nulla: il programma è già completo.
+
 ## Uso responsabile
 
 Usa Downlore solo per contenuti che puoi scaricare o registrare: tuoi, con licenza

@@ -1,4 +1,4 @@
-DOWNLORE 0.9.0 — Diario di sviluppo (Windows x64)
+DOWNLORE 0.9.1 — Diario di sviluppo (Windows x64)
 ================================================
 Versione di prova. La 0.8.0 resta la versione stabile: estrai questa in
 una cartella separata e conserva quella precedente.
@@ -9,6 +9,18 @@ aprirle insieme. Prima della prova copia la cartella
 %APPDATA%\lore-download. Dalla beta 7 anche l'EXE usa questa cartella; una
 versione compilata più vecchia può aver usato %APPDATA%\Lore Download, che
 resta dov'è. Il formato dei dati non è cambiato.
+
+NOVITÀ 0.9.1 — AVVIO RAPIDO
+
+- L'EXE portable scompattava 430 MB a ogni avvio, e li scriveva due volte. Ora li
+  conserva in %LOCALAPPDATA%\Downlore\app\<versione>-<impronta>. La sezione del
+  modello di electron-builder è sostituita da build/portable.nsi; build/measure.js
+  calcola numero, dimensione e impronta dei file già firmati.
+- A ogni avvio si confrontano numero e dimensione dei file. La copia vale solo
+  dopo una sessione finita bene: dopo un arresto brusco si scompatta di nuovo.
+  Se la cartella non si può usare si torna a quella temporanea.
+- Le cartelle di altre versioni si eliminano alla chiusura, se non sono in uso.
+- Donazioni: https://ko-fi.com/loreska, indirizzo fisso in main.js.
 
 NOVITÀ 0.9.0
 
