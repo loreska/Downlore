@@ -1853,10 +1853,69 @@ button.primary kbd {
   padding: 40px 24px;
   text-align: center;
 }
-.warmup .brandmark {
-  width: 56px;
-  height: 56px;
-  margin-bottom: 6px;
+.warmup .hamster {
+  width: 112px;
+  height: 120px;
+}
+.clip-preview-progress .hamster {
+  width: 60px;
+  height: 64px;
+  margin: 0 auto;
+}
+.hamster {
+  display: block;
+  flex: none;
+}
+.hamster svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hw-frame {
+  stroke: #8b84a0;
+  stroke-width: 4;
+}
+.hw-rungs {
+  stroke: #8b84a0;
+  stroke-width: 2.5;
+  transform-origin: 52px 50px;
+  animation: hw-spin 2.6s linear infinite;
+}
+.hw-leg path {
+  stroke: #d99a5b;
+  stroke-width: 5;
+  animation: hw-run 0.36s ease-in-out infinite alternate;
+}
+.hw-leg .hw-far {
+  stroke: #b97d45;
+  animation-direction: alternate-reverse;
+}
+.hw-rear {
+  transform-origin: 33px 70px;
+}
+.hw-front {
+  transform-origin: 54px 70px;
+}
+.hw-body {
+  animation: hw-bob 0.18s ease-in-out infinite alternate;
+}
+@keyframes hw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes hw-run {
+  from {
+    transform: rotate(42deg);
+  }
+  to {
+    transform: rotate(-42deg);
+  }
+}
+@keyframes hw-bob {
+  to {
+    transform: translateY(-2px);
+  }
 }
 .warmup:not([hidden]) ~ #jobs .empty {
   display: none;

@@ -1352,6 +1352,61 @@ const LANG_EN = {
   Lingua: 'Language',
   'Automatica: segue Windows': 'Automatic: follows Windows',
   'La nuova lingua si applica al prossimo avvio di Downlore.': 'The new language applies the next time Downlore starts.',
-  'Lingua dell’interfaccia': 'Interface language'
+  'Lingua dell’interfaccia': 'Interface language',
+  'PRIMO DOWNLOAD': 'FIRST DOWNLOAD',
+  'FORMA D’ONDA': 'WAVEFORM',
+  SOTTOTITOLI: 'SUBTITLES',
+  'CACHE PIENA': 'CACHE FULL',
+  PELLICOLA: 'FILM REEL',
+  CRICETO: 'HAMSTER',
+  'BUFFERING INFINITO': 'ENDLESS BUFFERING',
+  'BANDA LARGA': 'BROADBAND',
+  'DOWNLOAD MULTIPLI': 'MULTIPLE DOWNLOADS',
+  'TAGLIO LASER': 'LASER CUT',
+  RALLENTATORE: 'SLOW MOTION',
+  CALAMITA: 'MAGNET',
+  'RICODIFICA TOTALE': 'FULL RE-ENCODE',
+  'TENTATIVO EXTRA': 'EXTRA RETRY',
+  'BANDA STRETTA': 'NARROWBAND',
+  '99%... CI SIAMO QUASI': '99%... ALMOST THERE',
+  'AIUTO IN ARRIVO': 'HELP IS ON ITS WAY',
+  'LIVELLO {0}': 'LEVEL {0}',
+  'LIV {0}': 'LEV {0}',
+  'L’ULTIMO MATTONE NON VUOLE CEDERE': 'THE LAST BRICK WILL NOT GIVE IN',
+  CLASSIFICA: 'HIGH SCORES',
+  'PREMI SPAZIO': 'PRESS SPACE',
+  'MOUSE O FRECCE - P PAUSA - ESC ESCI': 'MOUSE OR ARROWS - P PAUSE - ESC QUIT',
+  'M SUONO: {0} - V SCHERMO: {1}': 'M SOUND: {0} - V SCREEN: {1}',
+  'NUOVO RECORD': 'NEW HIGH SCORE',
+  'SCRIVI LE TUE INIZIALI': 'ENTER YOUR INITIALS',
+  'FRECCE O TASTIERA - INVIO CONFERMA': 'ARROWS OR KEYS - ENTER TO CONFIRM',
+  'SPAZIO O CLIC PER LANCIARE': 'SPACE OR CLICK TO LAUNCH',
+  '100% COMPLETATO': '100% COMPLETE',
+  'PREMIO {0}': 'BONUS {0}',
+  'DOWNLOAD FALLITO': 'DOWNLOAD FAILED',
+  'PUNTI {0}': 'SCORE {0}',
+  PAUSA: 'PAUSE',
+  'P RIPRENDI - ESC ESCI': 'P RESUME - ESC QUIT',
+  'SUONO: {0}': 'SOUND: {0}',
+  'Guida introduttiva': 'Quick tour',
+  Salta: 'Skip',
+  Inizia: 'Start',
+  'Vai alla sezione': 'Go to section',
+  'Passo {0} di {1}': 'Step {0} of {1}',
+  'Incolla uno o più link, scegli il formato e premi Avvia coda. Puoi mettere in pausa e riprendere quando vuoi.':
+    'Paste one or more links, choose the format and press Start queue. You can pause and resume whenever you like.',
+  'Se hai dubbi sul formato, lascia MP4 intelligente.': 'Not sure about the format? Leave Smart MP4.',
+  'Naviga come in un browser: Downlore elenca i video della pagina che stai guardando.':
+    'Browse as usual: Downlore lists the videos of the page you are looking at.',
+  'Se un contenuto è protetto da DRM te lo dice: puoi guardarlo, ma non scaricarlo o registrarlo.':
+    'If content is protected by DRM it tells you: you can watch it, but not download or record it.',
+  'Segna l’inizio con I e la fine con O, e tieni solo le parti che ti servono: in file separati o unite in uno.':
+    'Mark the start with I and the end with O, and keep only the parts you need: as separate files or joined in one.',
+  'Con J, K e L ti muovi nel video, come nei programmi di montaggio.':
+    'J, K and L move through the video, as in editing software.',
+  'Registra una pagina web, una finestra o lo schermo, con l’audio. Il buffer conserva gli ultimi minuti, anche se non stavi registrando.':
+    'Record a web page, a window or the screen, with sound. The buffer keeps the last few minutes, even if you were not recording.',
+  'Vicino alle opzioni meno ovvie trovi un ?: lì c’è la spiegazione.':
+    'Next to the less obvious options there is a ?: the explanation is there.'
 };
 if (typeof module === 'object' && module.exports) module.exports = LANG_EN;

@@ -1,4 +1,4 @@
-DOWNLORE 0.9.0-beta.9 — Prova su Windows (Windows x64)
+DOWNLORE 0.9.0 — Diario di sviluppo (Windows x64)
 ================================================
 Versione di prova. La 0.8.0 resta la versione stabile: estrai questa in
 una cartella separata e conserva quella precedente.
@@ -9,6 +9,17 @@ aprirle insieme. Prima della prova copia la cartella
 %APPDATA%\lore-download. Dalla beta 7 anche l'EXE usa questa cartella; una
 versione compilata più vecchia può aver usato %APPDATA%\Lore Download, che
 resta dov'è. Il formato dei dati non è cambiato.
+
+NOVITÀ 0.9.0
+
+Stesse funzioni della beta 9. Con npm start il browser integrato viene ricompilato
+una volta, per avere i testi nelle due lingue.
+- Guida introduttiva in quattro schede al primo avvio; si riapre da
+  Impostazioni > Informazioni.
+- Criceto animato mentre si preparano i motori e l'anteprima.
+- Easter egg: "99%". Regole in arcade-core.js (senza grafica, con i suoi test),
+  schermo e suoni in arcade.js. I due file si caricano solo quando qualcuno lo
+  trova. Non si apre durante download e registrazioni.
 
 NOVITÀ 0.9.0-beta.9 — INGLESE ED EXE FIRMATO
 

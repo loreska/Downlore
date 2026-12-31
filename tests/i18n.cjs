@@ -123,7 +123,7 @@ const marks = s => (s.match(/\{\d\}/g) || []).sort().join();
 }
 // Names and terms that are written the same way in the two languages.
 function SAME(s) {
-  return /^(?:Downlore|Downloader|Media Finder|← Media Finder|Clip Editor|Live Recorder|Browser|Smart|File|Buffer|Audio|Loop|Record|Master|Video|Report|Archive|Nightly|Stable|Italiano|English|Preset|Batch|Player|Codec: \{0\}|MP4.*|ProRes.*|DNxHR.*|WAV.*|MP3|WebM.*|by Lorelive,|0\.9\.\d.*|Windows Graphics Capture|● LIVE|LIVE.*|IN|OUT|REC|Area|Timeline|software \(test\))$/.test(
+  return /^(?:Downlore|Downloader|Media Finder|← Media Finder|Clip Editor|Live Recorder|Browser|Smart|File|Buffer|Audio|Loop|Record|Master|Video|Report|Archive|Nightly|Stable|Italiano|English|Preset|Batch|Player|Codec: \{0\}|MP4.*|ProRes.*|DNxHR.*|WAV.*|MP3|WebM.*|by Lorelive,|0\.9\.\d.*|Windows Graphics Capture|● LIVE|LIVE.*|IN|OUT|REC|Area|Timeline|PLAYLIST|TIMELINE|FIREWALL|BUFFERING\.\.\.|software \(test\))$/.test(
     s
   );
 }

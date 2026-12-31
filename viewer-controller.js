@@ -24,7 +24,7 @@ function createViewer({
     opening = null,
     buildProcess = null,
     closed = false;
-  const hostPath = isPackaged ? path.join(resourcesPath, 'viewer') : path.join(userData, 'webview2-viewer', '0.9.0-beta.3');
+  const hostPath = isPackaged ? path.join(resourcesPath, 'viewer') : path.join(userData, 'webview2-viewer', '0.9.0');
   const executable = path.join(hostPath, 'Downlore.Viewer.exe'),
     marker = path.join(hostPath, '.ready');
   function build() {

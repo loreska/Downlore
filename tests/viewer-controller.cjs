@@ -9,7 +9,7 @@ function mockEnvironment({ packaged = false, cached = false, fail = false } = {}
     writes = [],
     statuses = [];
   let current = null;
-  const hostPath = packaged ? path.join('/resources', 'viewer') : path.join('/userdata', 'webview2-viewer', '0.9.0-beta.3');
+  const hostPath = packaged ? path.join('/resources', 'viewer') : path.join('/userdata', 'webview2-viewer', '0.9.0');
   const exe = path.join(hostPath, 'Downlore.Viewer.exe'),
     marker = path.join(hostPath, '.ready');
   if (cached || packaged) {

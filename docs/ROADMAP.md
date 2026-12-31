@@ -4,7 +4,11 @@ L'ordine delle Alpha è cambiato rispetto al documento di sviluppo 0.9: la
 nuova interfaccia precede il multi-clip, per non disegnare due volte la lista
 degli intervalli.
 
-## 0.9.0-beta.9 — EXE firmato
+## 0.9.0 — Prima versione pubblica
+- Nessuna funzione nuova rispetto alla beta 9.
+
+## 0.9.0-beta.9 — Inglese ed EXE firmato
+- Italiano con il sistema in italiano, inglese negli altri casi; scelta manuale in Impostazioni.
 - npm run build:firmato: firma con il certificato SimplySign, marca temporale e verifica (build/firma.js).
 
 ## 0.9.0-beta.8 — Spiegazioni

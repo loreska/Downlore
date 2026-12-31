@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downlore</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="recorder.css">
+<link rel="stylesheet" href="recorder.css"><link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -22,7 +22,7 @@
 </svg>
 
 <aside class="sidebar">
-<div class="brand"><svg class="brandmark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11"/><path class="brand-d" d="M11.5 9.5h12.3a14.5 14.5 0 0 1 0 29H11.5z"/><path class="brand-play" d="M17.4 18.6H30.2L23.8 29.4Z"/></svg><strong>Downlore</strong></div>
+<div class="brand" id="brand"><svg class="brandmark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11"/><path class="brand-d" d="M11.5 9.5h12.3a14.5 14.5 0 0 1 0 29H11.5z"/><path class="brand-play" d="M17.4 18.6H30.2L23.8 29.4Z"/></svg><strong>Downlore</strong></div>
 <nav aria-label="Sezioni">
 <button data-page="download" class="selected"><svg class="icon"><use href="#i-down"/></svg><span>Downloader</span><span id="queueCount" class="count">0</span></button>
 <button data-page="finder"><svg class="icon"><use href="#i-find"/></svg><span>Media Finder</span></button>
@@ -32,7 +32,7 @@
 <button data-page="archive"><svg class="icon"><use href="#i-box"/></svg><span>Archivio</span><span id="archiveCount" class="count">0</span></button>
 <button data-page="settings"><svg class="icon"><use href="#i-set"/></svg><span>Impostazioni</span></button>
 </nav>
-<div class="sidebarfoot"><span class="engineDot wait" id="engineDot"></span><span id="engine">Ripristino coda…</span><small>by Lorelive, <span>0.9.0 beta 9</span></small></div>
+<div class="sidebarfoot"><span class="engineDot wait" id="engineDot"></span><span id="engine">Ripristino coda…</span><small>by Lorelive, <span>0.9.0</span></small></div>
 </aside>
 
 <main>
@@ -65,7 +65,7 @@
 </div>
 <div class="inline"><button id="undo" class="quiet">Annulla rimozione</button><button id="clear" class="quiet">Archivia tutto</button></div>
 </div>
-<div id="warmup" class="warmup" hidden><svg class="brandmark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11"/><path class="brand-d" d="M11.5 9.5h12.3a14.5 14.5 0 0 1 0 29H11.5z"/><path class="brand-play" d="M17.4 18.6H30.2L23.8 29.4Z"/></svg><strong id="warmupStep"></strong><span id="warmupLine" class="muted" aria-hidden="true"></span><small class="muted">Succede solo la prima volta. Intanto puoi già aggiungere link alla coda.</small></div>
+<div id="warmup" class="warmup" hidden><span class="hamster" aria-hidden="true"></span><strong id="warmupStep"></strong><span id="warmupLine" class="muted" aria-hidden="true"></span><small class="muted">Succede solo la prima volta. Intanto puoi già aggiungere link alla coda.</small></div>
 <div id="jobs"></div>
 <p id="filterEmpty" class="empty" hidden>Nessun elemento in questo stato.</p>
 </section>
@@ -121,7 +121,7 @@
 <div class="clipwork">
 <section class="clipstage" id="clipStage" tabindex="-1" aria-label="Anteprima">
 <video id="clipPlayer" controls preload="metadata"></video>
-<div id="clipProgressPanel" class="clip-preview-progress" hidden><div class="between"><span id="clipProgressStage" role="status">Preparazione anteprima…</span><strong id="clipProgressPct"></strong></div><progress id="clipProgressBar" max="100" aria-label="Progresso anteprima"></progress><small id="clipProgressLine" class="muted" aria-hidden="true"></small><div class="between"><small id="clipProgressEta"></small><button id="clipProgressCancel" title="Annulla la preparazione (Esc)">Annulla</button></div></div>
+<div id="clipProgressPanel" class="clip-preview-progress" hidden><span class="hamster" aria-hidden="true"></span><div class="between"><span id="clipProgressStage" role="status">Preparazione anteprima…</span><strong id="clipProgressPct"></strong></div><progress id="clipProgressBar" max="100" aria-label="Progresso anteprima"></progress><small id="clipProgressLine" class="muted" aria-hidden="true"></small><div class="between"><small id="clipProgressEta"></small><button id="clipProgressCancel" title="Annulla la preparazione (Esc)">Annulla</button></div></div>
 <div class="clipinfo"><p id="clipStatus">Nessun video selezionato</p><div id="clipQualityInfo" class="quality-info" hidden></div><button id="proxyOnline" hidden>Crea anteprima temporanea (uscita max 480p)</button></div>
 </section>
 <aside class="clipside" aria-label="Intervalli ed esportazione">
@@ -229,12 +229,13 @@
 <section><h2>Anteprime</h2><div><small class="muted" id="previewCacheInfo" role="status">Nessuna anteprima in memoria.</small><small class="muted">Restano fino alla chiusura del programma, così un video già aperto riparte subito. Le più vecchie si eliminano da sole. I tuoi file non vengono toccati.</small><div class="inline"><button id="previewCacheClear" disabled>Libera spazio</button></div></div></section>
 <section><h2>Diagnostica</h2><div><small class="muted" id="diagInfo">Registro locale: nessun fotogramma, indirizzo web o credenziale viene registrato.</small><div class="inline"><button id="diagOpen">Apri cartella diagnostica</button></div></div></section>
 <section><h2>Lingua</h2><div><label class="setrow">Lingua dell’interfaccia<select id="language"><option value="auto">Automatica: segue Windows</option><option value="it">Italiano</option><option value="en">English</option></select></label><small class="muted" id="languageNote" role="status" hidden>La nuova lingua si applica al prossimo avvio di Downlore.</small></div></section>
-<section><h2>Informazioni</h2><div><div class="inline"><button id="reviewDisclaimer">Disclaimer e utilizzo responsabile</button></div></div></section>
+<section><h2>Informazioni</h2><div><div class="inline"><button id="openGuide">Guida introduttiva</button><button id="reviewDisclaimer">Disclaimer e utilizzo responsabile</button></div></div></section>
 </div></div>
 
+<dialog id="guide" class="guide" aria-labelledby="guideTitle"><div id="guideArt" class="guide-art" aria-hidden="true"></div><h2 id="guideTitle"></h2><p id="guideText"></p><p id="guideTip" class="muted"></p><div class="guide-foot"><button id="guideSkip" class="quiet">Salta</button><span id="guideDots" class="guide-dots" role="img"></span><button id="guideTry" class="quiet"></button><button id="guideBack">Indietro</button><button id="guideNext" class="primary"></button></div></dialog>
 <dialog id="historyDialog"><div class="between"><h2>Cronologia link</h2><button id="closeHistory" class="quiet">Chiudi</button></div><textarea id="historyText" readonly></textarea><button id="restoreLinks" class="primary">Ripristina nel campo</button></dialog>
 </main>
 <script src="lang-en.js"></script><script src="i18n.js"></script><script src="sources.js"></script><script src="download-policy.js"></script><script src="public-report.js"></script><script src="protection-notice.js"></script><div id="helpCard" class="helpcard" popover role="note"></div>
 <script src="help.js"></script><script src="waiting-lines.js"></script>
-<script src="renderer.js"></script><script src="clip-cut.js"></script><script src="clip-model.js"></script><script src="clip-segments.js"></script><script src="clip-timeline.js"></script><script src="clip.js"></script><script src="finder-ui.js"></script><script src="crop-core.js"></script><script src="capture-cursor.js"></script><script src="capture-geometry.js"></script><script src="browser-crop-editor.js"></script><script src="recorder-timer.js"></script><script src="recorder-ui.js"></script><script src="browser-rendering-ui.js"></script>
+<script src="renderer.js"></script><script src="clip-cut.js"></script><script src="clip-model.js"></script><script src="clip-segments.js"></script><script src="clip-timeline.js"></script><script src="clip.js"></script><script src="finder-ui.js"></script><script src="crop-core.js"></script><script src="capture-cursor.js"></script><script src="capture-geometry.js"></script><script src="browser-crop-editor.js"></script><script src="recorder-timer.js"></script><script src="recorder-ui.js"></script><script src="browser-rendering-ui.js"></script><script src="guide.js"></script>
 </body></html>
