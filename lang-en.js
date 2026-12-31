@@ -625,10 +625,7 @@ const LANG_EN = {
   'Una registrazione a nastro: tiene solo gli ultimi minuti e butta il resto. Quando succede qualcosa, segni IN e OUT e salvi quel pezzo, anche se è già passato. È alternativo a Registra.':
     'A tape loop: it keeps only the last few minutes and discards the rest. When something happens, set IN and OUT and save that part, even if it is already over. It is an alternative to Record.',
   'Motore di cattura': 'Capture engine',
-  'Il metodo di Windows. Sa escludere il puntatore del mouse. Consigliato.':
-    'The Windows method. It can leave out the mouse pointer. Recommended.',
   'Compatibilità (Chromium)': 'Compatibility (Chromium)',
-  'Di riserva, se l’anteprima resta nera o non parte.': 'A fallback, if the preview stays black or does not start.',
   'Canale del motore': 'Engine channel',
   'Aggiornato quasi ogni giorno: segue prima i cambiamenti dei siti. Consigliato.':
     'Updated almost every day: the first to follow changes in the sites. Recommended.',
@@ -977,8 +974,6 @@ const LANG_EN = {
   'confermato dal motore': 'confirmed by the engine',
   'Puntatore escluso ({0}).': 'Pointer left out ({0}).',
   'Puntatore incluso (confermato dal motore).': 'Pointer included (confirmed by the engine).',
-  'Esclusione non confermata: usa Windows Graphics Capture.':
-    'Leaving out the pointer is not confirmed: use Windows Graphics Capture.',
   'Inclusione non confermata dal motore.': 'Including the pointer is not confirmed by the engine.',
   'Audio di sistema presente': 'System audio present',
   'Nessuna traccia audio restituita': 'No audio track returned',
@@ -1407,6 +1402,18 @@ const LANG_EN = {
   'Registra una pagina web, una finestra o lo schermo, con l’audio. Il buffer conserva gli ultimi minuti, anche se non stavi registrando.':
     'Record a web page, a window or the screen, with sound. The buffer keeps the last few minutes, even if you were not recording.',
   'Vicino alle opzioni meno ovvie trovi un ?: lì c’è la spiegazione.':
-    'Next to the less obvious options there is a ?: the explanation is there.'
+    'Next to the less obvious options there is a ?: the explanation is there.',
+  'Automatico, consigliato': 'Automatic, recommended',
+  'Usa Windows se nascondi il puntatore, Chromium se lo mostri. Se Windows non risponde passa a Chromium e te lo dice.':
+    'Uses Windows when you hide the pointer, Chromium when you show it. If Windows does not respond it switches to Chromium and tells you.',
+  'Il metodo di Windows: è l’unico che sa escludere il puntatore del mouse.':
+    'The Windows method: the only one that can leave out the mouse pointer.',
+  'Parte più in fretta, ma il puntatore si vede sempre.': 'Starts sooner, but the pointer is always visible.',
+  'Il motore Windows non ha risposto: con Chromium il puntatore resta visibile.':
+    'The Windows engine did not respond: with Chromium the pointer stays visible.',
+  'Con Chromium il puntatore resta visibile: per nasconderlo scegli Automatico.':
+    'With Chromium the pointer stays visible: to hide it choose Automatic.',
+  'Anteprima attiva con Chromium: il puntatore del mouse sarà visibile.':
+    'Preview active with Chromium: the mouse pointer will be visible.'
 };
 if (typeof module === 'object' && module.exports) module.exports = LANG_EN;

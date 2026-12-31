@@ -7,7 +7,9 @@ function validHandle(s) {
 }
 // max_framerate is a minimum distance between pictures, not a rate: asking for
 // 30 on a 60 Hz screen skips every picture that comes a hair early and leaves
-// 20 to 25. So take them all and let the fps filter keep an even 30.
+// 20 to 25. So take them all and keep the first one of every 30th of a second.
+// Nothing here may wait for the next picture before letting one through (the
+// fps filter and frame threads do): a window that stands still gives one only.
 // FFmpeg 8.1+ WGC. No changes to graphics/protection settings; the operating
 // system still decides which pixels can be captured.
 function captureArgs(target, exclude) {
@@ -22,7 +24,9 @@ function captureArgs(target, exclude) {
     (exclude ? '0' : '1') +
     ':capture_border=0:display_border=' +
     (target.own === true ? '0' : '1') +
-    ':max_framerate=120:resize_mode=scale_aspect:width=-2:height=-2,fps=30,hwdownload,format=bgra,format=yuvj420p[v]';
+    ':max_framerate=120:resize_mode=scale_aspect:width=-2:height=-2,' +
+    "select='isnan(prev_selected_t)+gt(floor(t*30),floor(prev_selected_t*30))'," +
+    'hwdownload,format=bgra,format=yuvj420p[v]';
   return [
     '-nostdin',
     '-hide_banner',
@@ -39,6 +43,10 @@ function captureArgs(target, exclude) {
     '3',
     '-threads',
     '2',
+    '-thread_type',
+    'slice',
+    '-fps_mode',
+    'passthrough',
     '-f',
     'image2pipe',
     '-flush_packets',
@@ -125,10 +133,6 @@ class NativeCapture {
     this.waiter = null;
   }
   async start() {
-    if (!(await supportsWgc(this.ffmpeg, this.spawnProcess)))
-      throw Error(
-        tr('FFmpeg non dispone di Windows Graphics Capture (gfxcapture). Aggiorna FFmpeg oppure scegli il motore Compatibilità.')
-      );
     if (this.stopped) throw Error(tr('Cattura annullata.'));
     return new Promise((resolve, reject) => {
       let finished = false;
@@ -150,7 +154,7 @@ class NativeCapture {
       };
       const timer = setTimeout(
         () => fail(Error(tr('Nessun fotogramma dal motore Windows. Verifica che la sorgente sia visibile.'))),
-        12000
+        5000
       );
       try {
         this.proc = this.spawnProcess(this.ffmpeg, captureArgs(this.target, this.exclude), {
@@ -177,7 +181,20 @@ class NativeCapture {
       // Error text can contain local paths; don't put it in diagnostics.
       this.proc.stderr?.resume();
       this.proc.once('error', () => fail(Error(tr('Avvio del motore Windows non riuscito.'))));
-      this.proc.once('close', () => fail(Error(tr('Il motore Windows ha interrotto la cattura.'))));
+      // An FFmpeg without gfxcapture closes at once: asked only then, so that a
+      // normal start does not wait for the answer.
+      this.proc.once('close', async () => {
+        const lacking = !this.ready && !this.stopped && !(await supportsWgc(this.ffmpeg, this.spawnProcess));
+        fail(
+          Error(
+            lacking
+              ? tr(
+                  'FFmpeg non dispone di Windows Graphics Capture (gfxcapture). Aggiorna FFmpeg oppure scegli il motore Compatibilità.'
+                )
+              : tr('Il motore Windows ha interrotto la cattura.')
+          )
+        );
+      });
     });
   }
   stop() {

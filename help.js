@@ -80,8 +80,15 @@ const Help = (() => {
     backend: {
       title: tr('Motore di cattura'),
       list: [
-        ['native', 'Windows Graphics Capture', tr('Il metodo di Windows. Sa escludere il puntatore del mouse. Consigliato.')],
-        ['compat', tr('Compatibilità (Chromium)'), tr('Di riserva, se l’anteprima resta nera o non parte.')]
+        [
+          'auto',
+          tr('Automatico, consigliato'),
+          tr(
+            'Usa Windows se nascondi il puntatore, Chromium se lo mostri. Se Windows non risponde passa a Chromium e te lo dice.'
+          )
+        ],
+        ['native', 'Windows Graphics Capture', tr('Il metodo di Windows: è l’unico che sa escludere il puntatore del mouse.')],
+        ['compat', tr('Compatibilità (Chromium)'), tr('Parte più in fretta, ma il puntatore si vede sempre.')]
       ]
     },
     channel: {

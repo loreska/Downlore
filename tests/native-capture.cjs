@@ -37,8 +37,16 @@ const { youtubePage } = require('../youtube-page');
     captureArgs({ kind: 'hwnd', handle: '42', own: true }, true).join(' ').includes('display_border=0'),
     'no system border around Downlore itself'
   );
-  // 30 as a cap would skip pictures on a 60 Hz screen: cap high, then an even 30.
-  assert(/max_framerate=120:/.test(filter) && /,fps=30,hwdownload/.test(filter) && filter.includes('resize_mode=scale_aspect'));
+  // 30 as a cap would skip pictures on a 60 Hz screen: cap high, then the first of each 30th.
+  // Nothing that waits for a second picture: a still window sends only one.
+  assert.equal(cmd[cmd.indexOf('-thread_type') + 1], 'slice');
+  assert.equal(cmd[cmd.indexOf('-fps_mode') + 1], 'passthrough');
+  assert(
+    /max_framerate=120:/.test(filter) &&
+      !/[,:]fps=/.test(filter) &&
+      /select='isnan\(prev_selected_t\)\+gt\(/.test(filter) &&
+      filter.includes('resize_mode=scale_aspect')
+  );
   assert(captureArgs({ kind: 'hmonitor', handle: '99' }, false).some(x => x.includes('hmonitor=99:capture_cursor=1')));
   assert.throws(() => captureArgs({ kind: 'hwnd', handle: '1:bad=2' }, true), /non valida/);
   const j = new JpegFrames(),
@@ -80,7 +88,7 @@ const { youtubePage } = require('../youtube-page');
   const pending = native.waitForFrame(1, 100);
   assert(native.waiter);
   assert.equal(await native.waitForFrame(1, 100), null);
-  processes[1].stdout.write(second);
+  processes[0].stdout.write(second);
   const delivered = await pending;
   assert.equal(delivered.seq, 2);
   assert.deepEqual(delivered.data, second);
@@ -89,11 +97,57 @@ const { youtubePage } = require('../youtube-page');
   assert.equal(await native.waitForFrame(2, 5), null);
   assert.equal(native.waiter, null);
   const pendingStop = native.waitForFrame(2, 100);
-  processes[1].emit('close', 1);
+  processes[0].emit('close', 1);
   assert.equal(await pendingStop, null);
   assert.equal(native.waiter, null);
   assert.deepEqual(events, ['native-error']);
   assert.equal(native.read(0), null);
+  /* A real FFmpeg, one picture and then silence */ {
+    const { spawn } = require('node:child_process');
+    const vf = filter
+      .replace(/^gfxcapture=.*?height=-2,/, '')
+      .replace('hwdownload,', '')
+      .replace('[v]', '');
+    const p = spawn(process.env.FFMPEG || 'ffmpeg', [
+      ...'-hide_banner -loglevel error -probesize 32 -f rawvideo -pix_fmt bgra -s 64x36 -framerate 60 -i pipe:0 -vf'.split(' '),
+      vf,
+      ...cmd.slice(cmd.indexOf('-an'))
+    ]);
+    const still = new JpegFrames();
+    const seen = new Promise(resolve => {
+      const timer = setTimeout(() => resolve(false), 5000);
+      p.stdout.on('data', b => {
+        still.push(b);
+        if (still.latest) {
+          clearTimeout(timer);
+          resolve(true);
+        }
+      });
+    });
+    p.stdin.on('error', () => {});
+    p.stdin.write(Buffer.alloc(64 * 36 * 4, 90));
+    assert(await seen, 'a still window has a picture at once');
+    // 60 pictures a second become 30.
+    p.stdin.end(Buffer.alloc(64 * 36 * 4 * 59, 120));
+    await new Promise(r => p.once('close', r));
+    assert.equal(still.seq, 30);
+  }
+  /* FFmpeg without gfxcapture: closes, and only then it is asked why */ {
+    const old = new NativeCapture({
+      ffmpeg: 'old.exe',
+      target: { kind: 'hwnd', handle: '42' },
+      exclude: true,
+      spawnProcess: () => {
+        const p = new EventEmitter();
+        p.stdout = new PassThrough();
+        p.stderr = new PassThrough();
+        p.kill = () => {};
+        setImmediate(() => p.emit('close', 0));
+        return p;
+      }
+    });
+    await assert.rejects(old.start(), /non dispone di Windows Graphics Capture/);
+  }
   assert.equal(
     await supportsWgc('old.exe', () => {
       const p = new EventEmitter();

@@ -17,6 +17,17 @@ una volta, per avere i testi nelle due lingue.
 - Guida introduttiva in quattro schede al primo avvio; si riapre da
   Impostazioni > Informazioni.
 - Criceto animato mentre si preparano i motori e l'anteprima.
+- Schermata iniziale dell'EXE animata, con le frasi, in italiano o inglese.
+  electron-builder sa mostrare solo un'immagine ferma: build/splash.js compila
+  un piccolo programma (build/splash) con il compilatore C# di Windows e lo fa
+  partire prima dell'estrazione. Si chiude quando appare Downlore.
+- Live Recorder, motore Windows: le finestre ferme davano "Nessun fotogramma".
+  Il filtro fps e i thread del codificatore aspettavano un secondo fotogramma,
+  che una finestra immobile non manda. Ora il primo passa subito, e quando non
+  ne arrivano altri viene ripetuto l'ultimo, a 30 al secondo.
+- Motore di cattura "Automatico": Windows se il puntatore va nascosto, Chromium
+  se si mostra. Se Windows non risponde entro 5 secondi passa a Chromium e lo
+  dice. Chromium disegna sempre il puntatore e non ha un modo per escluderlo.
 - Easter egg: "99%". Regole in arcade-core.js (senza grafica, con i suoi test),
   schermo e suoni in arcade.js. I due file si caricano solo quando qualcuno lo
   trova. Non si apre durante download e registrazioni.

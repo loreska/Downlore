@@ -43,6 +43,7 @@
     derivedCanvas = null,
     derivedListener = null,
     derivedTimer = null,
+    derivedHold = null,
     derivedGeneration = 0,
     rawVideo = null,
     sourceList = [],
@@ -1659,6 +1660,8 @@
       clearInterval(derivedTimer);
       derivedTimer = null;
     }
+    clearInterval(derivedHold);
+    derivedHold = null;
     if (rawVideo) {
       rawVideo.srcObject = null;
       rawVideo = null;
@@ -1918,6 +1921,13 @@
       last = performance.now();
       derivedListener?.();
     }
+    // A window that stands still sends no pictures: the last one is repeated, so
+    // that the recording keeps its pace and its length.
+    function hold() {
+      if (!alive() || !q || performance.now() - last < 50) return;
+      out.push(() => g.drawImage(c, 0, 0));
+      derivedListener?.();
+    }
     if (useNative) {
       const native = await api.recorderNativeStart(exclude);
       if (!alive()) throw Error(tr('Sorgente non disponibile.'));
@@ -1959,6 +1969,7 @@
         }
       }
       derivedTimer = setTimeout(pump, 12);
+      derivedHold = setInterval(hold, 1000 / 30);
       // The Chromium video track was necessary for the normal OS audio grant;
       // only the native WGC frames feed the recorded video.
       return { video: out.stream, cursor: native.cursor };
@@ -1995,7 +2006,11 @@
     try {
       const want = el('recAudio').checked,
         exclude = el('recCursor').checked,
-        useNative = el('recBackend').value === 'native';
+        backend = el('recBackend').value;
+      // Chromium starts sooner but always draws the pointer: it comes first only
+      // when the pointer is wanted.
+      let useNative = backend === 'native' || (backend === 'auto' && exclude),
+        fallback = false;
       if (sources.value === 'internal-browser' && typeof layoutFinder === 'function') await layoutFinder(true);
       diagnostic('preview-request', {
         audio: want,
@@ -2013,8 +2028,18 @@
       let cursor;
       if (useNative || info?.geometry) {
         status(useNative ? tr('Avvio del motore Windows…') : tr('Preparazione dell’area browser…'));
-        const d = await derivedPreview(raw, info?.geometry || null, useNative, exclude);
-        stream = new MediaStream([...d.video.getVideoTracks(), ...raw.getAudioTracks()]);
+        let d;
+        try {
+          d = await derivedPreview(raw, info?.geometry || null, useNative, exclude);
+        } catch (e) {
+          if (backend !== 'auto' || !useNative || sourceRevoked) throw e;
+          diagnostic('preview-fallback', errorMeta(e));
+          useNative = false;
+          fallback = true;
+          stopDerived();
+          if (info?.geometry) d = await derivedPreview(raw, info.geometry, false, exclude);
+        }
+        stream = d ? new MediaStream([...d.video.getVideoTracks(), ...raw.getAudioTracks()]) : raw;
         if (useNative) {
           cursor = {
             wanted: exclude ? 'never' : 'always',
@@ -2046,7 +2071,9 @@
           ? tr('Puntatore escluso ({0}).', useNative ? tr('opzione Windows attiva') : tr('confermato dal motore'))
           : tr('Puntatore incluso (confermato dal motore).')
         : exclude
-          ? tr('Esclusione non confermata: usa Windows Graphics Capture.')
+          ? fallback
+            ? tr('Il motore Windows non ha risposto: con Chromium il puntatore resta visibile.')
+            : tr('Con Chromium il puntatore resta visibile: per nasconderlo scegli Automatico.')
           : tr('Inclusione non confermata dal motore.');
       cursorText.classList.toggle('rec-warning', exclude && !cursor.confirmed);
       let trackSettings = {};
@@ -2096,7 +2123,9 @@
       status(
         want && !audioTrack
           ? tr('Anteprima video attiva, ma audio di sistema non disponibile.')
-          : tr('Anteprima attiva. Premi Registra per iniziare.')
+          : fallback && !cursor.confirmed
+            ? tr('Anteprima attiva con Chromium: il puntatore del mouse sarà visibile.')
+            : tr('Anteprima attiva. Premi Registra per iniziare.')
       );
     } catch (e) {
       diagnostic('preview-error', errorMeta(e));

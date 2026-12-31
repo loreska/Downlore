@@ -10,11 +10,12 @@
     "start": "electron .",
     "test:retry": "node tests/download-retry.cjs",
     "retry:demo": "node tests/retry-demo.cjs",
-    "build": "npm run build:viewer && electron-builder --win portable",
-    "test": "node tests/browser-crop-editor.cjs && node tests/browser-rendering.cjs && node tests/usage-notice.cjs && node tests/crop-guide.cjs && node tests/ui-smoke.cjs && node tests/finder-core.cjs && node tests/finder-main.cjs && node tests/media-utils.cjs && node tests/download-retry.cjs && node tests/download-main.cjs && node tests/viewer-controller.cjs && node tests/native-finder.cjs && node tests/recorder-timer.cjs && node tests/recorder-main.cjs && node tests/recorder-ui.cjs && node tests/crop-core.cjs && node tests/player-geometry.cjs && node tests/rolling-buffer.cjs && node tests/capture-cursor.cjs && node tests/diagnostics.cjs && node tests/internal-capture.cjs && node tests/finder-capture.cjs && node tests/native-capture.cjs && node tests/reliability.cjs && node tests/process-tree.cjs && node tests/recorder-reliability.cjs && node tests/platform-publication.cjs && node tests/hardening.cjs && node tests/network-recovery.cjs && node tests/startup-ui.cjs && node tests/pause-ui.cjs && node tests/resume-diagnostics.cjs && node tests/protection-notice.cjs && node tests/clip-model.cjs && node tests/clip-segments.cjs && node tests/timeline-analysis.cjs && node tests/clip-timeline.cjs && node tests/preview-service.cjs && node tests/preview-ui.cjs && node tests/clip-cut.cjs && node tests/full-source.cjs && node tests/multi-screen.cjs && node tests/cancel-ui.cjs && node tests/recorder-mp4.cjs && node tests/engine-refresh.cjs && node tests/waiting-lines.cjs && node tests/help.cjs && node tests/firma.cjs && node tests/i18n.cjs && node tests/arcade.cjs",
+    "build": "npm run build:viewer && npm run build:splash && electron-builder --win portable",
+    "test": "node tests/browser-crop-editor.cjs && node tests/browser-rendering.cjs && node tests/usage-notice.cjs && node tests/crop-guide.cjs && node tests/ui-smoke.cjs && node tests/finder-core.cjs && node tests/finder-main.cjs && node tests/media-utils.cjs && node tests/download-retry.cjs && node tests/download-main.cjs && node tests/viewer-controller.cjs && node tests/native-finder.cjs && node tests/recorder-timer.cjs && node tests/recorder-main.cjs && node tests/recorder-ui.cjs && node tests/crop-core.cjs && node tests/player-geometry.cjs && node tests/rolling-buffer.cjs && node tests/capture-cursor.cjs && node tests/diagnostics.cjs && node tests/internal-capture.cjs && node tests/finder-capture.cjs && node tests/native-capture.cjs && node tests/reliability.cjs && node tests/process-tree.cjs && node tests/recorder-reliability.cjs && node tests/platform-publication.cjs && node tests/hardening.cjs && node tests/network-recovery.cjs && node tests/startup-ui.cjs && node tests/pause-ui.cjs && node tests/resume-diagnostics.cjs && node tests/protection-notice.cjs && node tests/clip-model.cjs && node tests/clip-segments.cjs && node tests/timeline-analysis.cjs && node tests/clip-timeline.cjs && node tests/preview-service.cjs && node tests/preview-ui.cjs && node tests/clip-cut.cjs && node tests/full-source.cjs && node tests/multi-screen.cjs && node tests/cancel-ui.cjs && node tests/recorder-mp4.cjs && node tests/engine-refresh.cjs && node tests/waiting-lines.cjs && node tests/help.cjs && node tests/firma.cjs && node tests/i18n.cjs && node tests/arcade.cjs && node tests/splash.cjs",
+    "build:splash": "node build/splash.js",
     "build:viewer": "dotnet publish viewer/Downlore.Viewer.csproj -c Release -r win-x64 --self-contained true -o viewer-dist",
     "test:reliability": "node tests/reliability.cjs && node tests/process-tree.cjs && node tests/download-main.cjs && node tests/recorder-reliability.cjs && node tests/platform-publication.cjs && node tests/hardening.cjs && node tests/network-recovery.cjs && node tests/pause-ui.cjs && node tests/resume-diagnostics.cjs",
-    "build:firmato": "node build/firma.js --controlla && npm run build:viewer && node build/firma.js"
+    "build:firmato": "node build/firma.js --controlla && npm run build:viewer && npm run build:splash && node build/firma.js"
   },
   "devDependencies": {
     "electron": "45.8.3",
@@ -45,6 +46,8 @@
     "files": [
       "**/*",
       "!viewer-dist/**",
+      "!splash-dist/**",
+      "!build/**",
       "!viewer/bin/**",
       "!viewer/obj/**",
       "!tests/**",
@@ -58,11 +61,12 @@
       {
         "from": "viewer-dist",
         "to": "viewer"
+      },
+      {
+        "from": "splash-dist",
+        "to": "splash"
       }
     ],
-    "portable": {
-      "splashImage": "build/splash.bmp"
-    },
     "electronFuses": {
       "runAsNode": false,
       "enableNodeOptionsEnvironmentVariable": false,

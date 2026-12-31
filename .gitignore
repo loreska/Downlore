@@ -1,6 +1,7 @@
 node_modules/
 dist/
 viewer-dist/
+splash-dist/
 viewer/bin/
 viewer/obj/
 *.log

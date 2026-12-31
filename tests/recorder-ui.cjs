@@ -72,6 +72,9 @@ let guideVisible = null,
   internalMode = false,
   invalidHandler = null,
   nativeMode = false,
+  nativeStarts = 0,
+  nativeFails = false,
+  shownCursor = 'never',
   lastDraw = null,
   webmOnly = false,
   formats = [];
@@ -79,7 +82,7 @@ const wait = () => new Promise(r => setImmediate(r));
 const stream = { getAudioTracks: () => [], getVideoTracks: () => [track], getTracks: () => [track] };
 const track = {
   readyState: 'live',
-  getSettings: () => ({ cursor: 'never', frameRate: 30 }),
+  getSettings: () => ({ cursor: shownCursor, frameRate: 30 }),
   stop() {
     trackStopped = true;
     this.readyState = 'ended';
@@ -179,7 +182,7 @@ const ctx = vm.createContext({
               }
             })
           }
-        : new El(tag),
+        : Object.assign(new El(tag), tag === 'video' ? { videoWidth: 1000, videoHeight: 700 } : {}),
     addEventListener() {}
   },
   navigator: {
@@ -187,7 +190,7 @@ const ctx = vm.createContext({
       getSupportedConstraints: () => ({ cursor: true }),
       getDisplayMedia: async a => {
         assert.equal(a.audio, false);
-        assert.equal(a.video.cursor, 'never');
+        assert.equal(a.video.cursor, ids.recCursor.checked ? 'never' : 'always');
         return stream;
       }
     }
@@ -229,6 +232,8 @@ const ctx = vm.createContext({
         };
     },
     recorderNativeStart: async exclude => {
+      nativeStarts++;
+      if (nativeFails) throw Error('Nessun fotogramma dal motore Windows.');
       assert(exclude);
       return { cursor: 'never' };
     },
@@ -853,6 +858,39 @@ const ctx = vm.createContext({
   await wait();
   assert(trackStopped);
   assert.equal(ids.recBadge.textContent, 'PRONTO');
+  // Automatic: Windows to hide the pointer, Chromium when it does not answer.
+  ids.recBackend.value = 'auto';
+  track.readyState = 'live';
+  nativeStarts = 0;
+  await ids.recPreview.onclick();
+  assert.equal(nativeStarts, 1);
+  assert.match(ids.recCursorState.textContent, /Windows attiva/);
+  await ids.recPreview.onclick();
+  await wait();
+  track.readyState = 'live';
+  nativeFails = true;
+  shownCursor = 'always';
+  await ids.recPreview.onclick();
+  assert.equal(nativeStarts, 2);
+  assert.equal(ids.recBadge.textContent, 'ANTEPRIMA', 'the preview opens all the same');
+  assert.match(ids.recCursorState.textContent, /non ha risposto: con Chromium il puntatore resta visibile/);
+  await ids.recPreview.onclick();
+  await wait();
+  // Chosen by hand it does not change behind your back.
+  track.readyState = 'live';
+  ids.recBackend.value = 'native';
+  await ids.recPreview.onclick();
+  assert.equal(nativeStarts, 3);
+  assert.equal(ids.recBadge.textContent, 'PRONTO');
+  // With the pointer in view Chromium is enough.
+  track.readyState = 'live';
+  ids.recBackend.value = 'auto';
+  ids.recCursor.checked = false;
+  await ids.recPreview.onclick();
+  assert.equal(nativeStarts, 3);
+  assert.equal(ids.recBadge.textContent, 'ANTEPRIMA');
+  await ids.recPreview.onclick();
+  await wait();
   assert.equal(typeof closeHandler, 'function');
   console.log(
     'PASS: recorder UI flow, dock resize releases and reopens preview, REC lock, browser focus and page persistence, interactive browser crop apply/cancel, synchronized guide and automatic removal before REC/Buffer, start/stop, chunks, IN/OUT handoff, black-frame diagnostic, source release (mock)'
