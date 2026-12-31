@@ -76,6 +76,8 @@ translation.
 
 ## Licence
 
-Copyright © 2026 Lorelive. Downlore is distributed under the
+Copyright © 2026 Fabrizia Malgieri (Lorelive). Original idea by Lorenzo Mosna.
+
+Downlore is distributed under the
 [GNU General Public License 3.0](LICENSE) or later. It comes with no warranty.
 Other components are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

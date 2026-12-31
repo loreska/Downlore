@@ -3,7 +3,7 @@
   "version": "0.9.0",
   "private": true,
   "description": "Download, clip, convert and record video on Windows",
-  "author": "Lorelive",
+  "author": "Fabrizia Malgieri (Lorelive)",
   "license": "GPL-3.0-or-later",
   "main": "main.js",
   "scripts": {
@@ -23,6 +23,7 @@
   "build": {
     "appId": "org.lorelive.downloader",
     "productName": "Downlore",
+    "copyright": "Copyright © 2026 Fabrizia Malgieri",
     "publish": null,
     "win": {
       "target": [

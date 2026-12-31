@@ -76,6 +76,8 @@ I testi dell'interfaccia sono in italiano nel codice, dentro `tr()`, e in ingles
 
 ## Licenza
 
-Copyright © 2026 Lorelive. Downlore è distribuito con licenza
+Copyright © 2026 Fabrizia Malgieri (Lorelive). Da un'idea di Lorenzo Mosna.
+
+Downlore è distribuito con licenza
 [GNU General Public License 3.0](LICENSE) o successiva, senza garanzie. Gli altri
 componenti sono elencati in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
