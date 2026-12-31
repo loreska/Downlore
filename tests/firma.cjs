@@ -30,6 +30,42 @@ assert.equal(choose([good, make('DD44')], 'dd 44', now).thumbprint, 'DD44');
 assert.throws(() => choose([good], 'EE55', now), /DOWNLORE_CERT/);
 (async () => {
   const { insist } = require('../build/firma');
+  /* The trial signature: a refusal is never taken for a yes */ {
+    const fs = require('node:fs'),
+      os = require('node:os'),
+      path = require('node:path'),
+      { findSigntool, signScrap } = require('../build/firma');
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'downlore-signtool-'));
+    assert.equal(findSigntool(root), null);
+    for (const arch of ['x86', 'x64']) {
+      const dir = path.join(root, 'winCodeSign-2.6.0', 'winCodeSign-2.6.0-5puky', 'windows-10', arch);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'signtool.exe'), '');
+    }
+    const signtool = findSigntool(root);
+    assert.match(signtool, /windows-10.x64.signtool\.exe$/);
+    const cert = { thumbprint: 'ab cd' };
+    let used;
+    const run = (tool, args) => {
+      used = args;
+      assert(fs.existsSync(args.at(-1)), 'signs a copy');
+    };
+    assert.equal(signScrap(cert, { signtool, sample: __filename, run }), 'ok');
+    assert.equal(used[2], 'ABCD');
+    assert(!fs.existsSync(used.at(-1)), 'nothing left behind');
+    const refuse = () => {
+      throw Object.assign(Error('Command failed'), {
+        stdout: '',
+        stderr: 'SignTool Error: The specified CSP could not be found.\r\n\r\nmore'
+      });
+    };
+    assert.equal(
+      signScrap(cert, { signtool, sample: __filename, run: refuse }),
+      'SignTool Error: The specified CSP could not be found.'
+    );
+    assert.equal(signScrap(cert, { signtool: null }), null);
+    fs.rmSync(root, { recursive: true });
+  }
   const quiet = { wait: 1, say: () => {} };
   let n = 0;
   const busy = Object.assign(Error('EBUSY: resource busy or locked, copyfile'), { code: 'EBUSY' });

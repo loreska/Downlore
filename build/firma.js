@@ -56,26 +56,65 @@ function choose(list, wanted = '', now = Date.now()) {
   return options[0];
 }
 // The certificate stays in Windows also when SimplySign is disconnected: only a
-// real signature, on a scrap file, tells whether the key can be used.
-function tryKey(cert) {
-  const scrap = path.join(os.tmpdir(), 'downlore-firma-' + process.pid + '.ps1');
-  fs.writeFileSync(scrap, '1\r\n');
-  let status = '';
+// real signature tells whether the key can be used. It is made as the final one
+// is, with the same signtool, on a copy of a small Windows program.
+function findSigntool(dir, depth = 5) {
+  let entries = [];
   try {
-    status = powershell(
-      "$c=Get-Item 'Cert:\\CurrentUser\\My\\" +
-        clean(cert.thumbprint) +
-        "'; $f='" +
-        scrap.replace(/'/g, "''") +
-        "'; try { $null=Set-AuthenticodeSignature -LiteralPath $f -Certificate $c -HashAlgorithm SHA256 -ErrorAction Stop } catch {}; [string](Get-AuthenticodeSignature -LiteralPath $f).Status"
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return null;
+  }
+  for (const e of entries) {
+    const full = path.join(dir, e.name);
+    if (e.isFile() && e.name.toLowerCase() === 'signtool.exe' && path.basename(dir).toLowerCase() === 'x64') return full;
+    if (e.isDirectory() && depth > 0) {
+      const found = findSigntool(full, depth - 1);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+// 'ok', or what the tool answered. null: nothing to try with.
+function signScrap(cert, { signtool, sample, run = execFileSync }) {
+  if (!signtool) return null;
+  const scrap = path.join(os.tmpdir(), 'downlore-firma-' + process.pid + '.exe');
+  try {
+    fs.copyFileSync(sample, scrap);
+    run(signtool, ['sign', '/sha1', clean(cert.thumbprint), '/s', 'My', '/fd', 'sha256', scrap], {
+      encoding: 'utf8',
+      windowsHide: true,
+      stdio: ['ignore', 'pipe', 'pipe']
+    });
+    return 'ok';
+  } catch (e) {
+    return (
+      (String(e.stdout || '') + String(e.stderr || '')).match(/SignTool Error: [^\r\n]+/)?.[0] ||
+      String(e.message || e).split('\n')[0]
     );
   } finally {
     fs.rmSync(scrap, { force: true });
   }
-  if (!status || status === 'NotSigned')
-    throw Error(
-      'SimplySign non è connesso: il certificato c’è, ma la chiave non risponde. Apri SimplySign Desktop, connettiti con il codice dell’app sul telefono e riprova.'
-    );
+}
+function tryKey(cert) {
+  const answer = signScrap(cert, {
+    signtool: findSigntool(path.join(process.env.LOCALAPPDATA || '', 'electron-builder', 'Cache')),
+    sample: path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'help.exe')
+  });
+  if (answer === 'ok') return console.log('Chiave di firma pronta: prova riuscita.');
+  if (answer === null) return console.log('Prima compilazione su questo PC: la chiave si proverà durante la firma.');
+  throw Error(
+    [
+      'La chiave del certificato non risponde. Non ho compilato nulla.',
+      'Risposta: ' + answer,
+      '',
+      'Il certificato si vede anche quando SimplySign è scollegato, quindi:',
+      '1. icona di SimplySign vicino all’orologio, tasto destro, scollegati ed esci dal programma;',
+      '2. riapri SimplySign Desktop e collegati con il codice dell’app sul telefono;',
+      '3. controlla che nell’elenco dei certificati di SimplySign compaia ' + cert.name + ';',
+      '4. riprova con: node build/firma.js --controlla'
+    ].join('\n')
+  );
 }
 // The antivirus reads the files just created and holds them for a moment.
 const held = e => /EBUSY|EPERM|EACCES/.test(String(e?.code) + String(e?.message || e));
@@ -96,7 +135,6 @@ async function main() {
   const cert = choose(installed(), process.env.DOWNLORE_CERT);
   console.log('Certificato: ' + cert.name + ', scade il ' + cert.to.slice(0, 10));
   tryKey(cert);
-  console.log('Chiave di firma pronta.');
   if (process.argv.includes('--controlla')) return;
   const { build, Platform } = require('electron-builder'),
     config = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).build;
@@ -131,7 +169,7 @@ async function main() {
     console.log('Firmato e verificato: ' + file);
   }
 }
-module.exports = { choose, insist };
+module.exports = { choose, insist, findSigntool, signScrap };
 if (require.main === module)
   main().catch(e => {
     console.error('\n' + (e.message || e));
